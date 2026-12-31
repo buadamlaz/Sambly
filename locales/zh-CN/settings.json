@@ -149,6 +149,8 @@
   "svc_netbios_on_action": "开启",
   "svc_netbios_off_action": "关闭",
   "about_title": "关于",
+  "about_license": "许可证",
+  "about_third_party": "第三方组件",
   "update_available": "新版本：{version}",
   "update_notes": "新增内容",
   "update_current": "已是最新版本，检查时间：{when}",

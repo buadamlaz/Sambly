@@ -149,6 +149,8 @@
   "svc_netbios_on_action": "Turn on",
   "svc_netbios_off_action": "Turn off",
   "about_title": "About",
+  "about_license": "License",
+  "about_third_party": "Third-party components",
   "update_available": "New version: {version}",
   "update_notes": "What's new",
   "update_current": "Up to date, checked {when}",

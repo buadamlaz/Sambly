@@ -149,6 +149,8 @@
   "svc_netbios_on_action": "Aç",
   "svc_netbios_off_action": "Kapat",
   "about_title": "Hakkında",
+  "about_license": "Lisans",
+  "about_third_party": "Üçüncü taraf bileşenler",
   "update_available": "Yeni sürüm: {version}",
   "update_notes": "Neler değişti",
   "update_current": "Güncel, son denetim {when}",

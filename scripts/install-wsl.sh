@@ -80,7 +80,7 @@ step "Derleme"
 NEW="$APP.new"
 rm -rf "$NEW"; mkdir -p "$NEW" "$APP"
 tar cf - -C "$SRC" cmd configs/sambly.example.yaml docs internal locales web \
-  go.mod go.sum web.go LICENSE README.md \
+  go.mod go.sum web.go LICENSE THIRD_PARTY_NOTICES.md README.md \
   | tar xf - -C "$NEW" --no-same-owner --no-same-permissions
 ( cd "$NEW" && HOME=/root GOTOOLCHAIN=local "$GO_DIR/bin/go" build -buildvcs=false -o bin/sambly ./cmd/sambly )
 ls -la "$NEW/bin/sambly"

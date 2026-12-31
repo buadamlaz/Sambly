@@ -41,7 +41,8 @@ create the release on GitHub and attach **all** files from `dist/`:
 | `release.json.sig` | Ed25519 signature of `release.json` |
 | `SHA256SUMS` | for people who download by hand |
 | `install.sh` | the installer (`docs/INSTALL.md`) |
-| `LICENSE`, `THIRD_PARTY_NOTICES.md` | the terms, which have to accompany the program |
+
+The license texts are inside the program (`sambly --licenses`).
 
 ## What an update does (`internal/update`)
 

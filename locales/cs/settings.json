@@ -149,6 +149,8 @@
   "svc_netbios_on_action": "Zapnout",
   "svc_netbios_off_action": "Vypnout",
   "about_title": "O aplikaci",
+  "about_license": "Licence",
+  "about_third_party": "Komponenty třetích stran",
   "update_available": "Nová verze: {version}",
   "update_notes": "Co je nového",
   "update_current": "Aktuální, zkontrolováno {when}",

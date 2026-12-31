@@ -149,6 +149,8 @@
   "svc_netbios_on_action": "Увімкнути",
   "svc_netbios_off_action": "Вимкнути",
   "about_title": "Про програму",
+  "about_license": "Ліцензія",
+  "about_third_party": "Сторонні компоненти",
   "update_available": "Нова версія: {version}",
   "update_notes": "Що нового",
   "update_current": "Актуальна версія, перевірено {when}",

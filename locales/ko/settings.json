@@ -149,6 +149,8 @@
   "svc_netbios_on_action": "켜기",
   "svc_netbios_off_action": "끄기",
   "about_title": "정보",
+  "about_license": "라이선스",
+  "about_third_party": "타사 구성 요소",
   "update_available": "새 버전: {version}",
   "update_notes": "새로운 기능",
   "update_current": "최신 버전입니다. 확인: {when}",

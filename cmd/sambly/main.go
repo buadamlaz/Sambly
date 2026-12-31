@@ -42,6 +42,7 @@ func main() {
 	webDir := flag.String("web", "", "serve the web interface from this directory instead of the built-in one")
 	checkDB := flag.String("check", "", "only check that this version can run with --config and a copy of the database at this path")
 	showVersion := flag.Bool("version", false, "print the version and exit")
+	showLicenses := flag.Bool("licenses", false, "print the license and those of the projects built in, and exit")
 	flag.Usage = func() {
 		fmt.Fprint(flag.CommandLine.Output(), "usage: sambly [options]\n       sambly [options] admin list | set <name>\n       sambly samba\n\n")
 		flag.PrintDefaults()
@@ -49,6 +50,10 @@ func main() {
 	flag.Parse()
 	if *showVersion {
 		fmt.Println("sambly", version)
+		return
+	}
+	if *showLicenses {
+		fmt.Println(sambly.License + "\n" + sambly.ThirdPartyNotices)
 		return
 	}
 

@@ -104,3 +104,4 @@ A warning is written to the log at every start. A change needs a restart:
 | `--web` | | Serve the interface from this directory instead of the built-in one (development; switches off updating from the interface) |
 | `--check <db copy>` | | Only check that this version can run with `--config` and a copy of the database; used by an update |
 | `--version` | | Print the version and exit |
+| `--licenses` | | Print the license and those of the projects built in, and exit |

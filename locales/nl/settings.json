@@ -149,6 +149,8 @@
   "svc_netbios_on_action": "Inschakelen",
   "svc_netbios_off_action": "Uitschakelen",
   "about_title": "Info",
+  "about_license": "Licentie",
+  "about_third_party": "Componenten van derden",
   "update_available": "Nieuwe versie: {version}",
   "update_notes": "Wat is er nieuw",
   "update_current": "Up-to-date, gecontroleerd {when}",

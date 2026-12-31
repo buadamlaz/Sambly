@@ -13,6 +13,8 @@ import Toggle from './Toggle.vue'
 defineProps({ checkDaily: { type: Boolean, required: true } })
 defineEmits(['toggle'])
 
+const REPO = 'https://github.com/buadamlaz/Sambly/blob/main/'
+
 const { t } = useI18n()
 const { show: toast } = useToast()
 const { show: confirmShow } = useConfirm()
@@ -119,6 +121,13 @@ function follow(version) {
       <div class="settings-item-row">
         <div class="settings-item-label" style="flex:1;min-width:0">Samba</div>
         <span class="about-value">{{ sambaStatus.version || '—' }}</span>
+      </div>
+      <div class="settings-item-row">
+        <div class="settings-item-label" style="flex:1;min-width:0">{{ t('settings.about_license') }}</div>
+        <span class="about-links">
+          <a :href="REPO + 'LICENSE'" target="_blank" rel="noopener noreferrer">PolyForm Shield 1.0.0</a>
+          <a :href="REPO + 'THIRD_PARTY_NOTICES.md'" target="_blank" rel="noopener noreferrer">{{ t('settings.about_third_party') }}</a>
+        </span>
       </div>
       <div v-if="u && !u.unsupported" class="settings-item-row">
         <div style="flex:1;min-width:0">

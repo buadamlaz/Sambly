@@ -149,6 +149,8 @@
   "svc_netbios_on_action": "Activer",
   "svc_netbios_off_action": "Désactiver",
   "about_title": "À propos",
+  "about_license": "Licence",
+  "about_third_party": "Composants tiers",
   "update_available": "Nouvelle version : {version}",
   "update_notes": "Nouveautés",
   "update_current": "À jour, vérifié le {when}",

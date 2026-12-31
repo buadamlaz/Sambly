@@ -99,17 +99,6 @@ func build(version, keyPath string) error {
 		return fmt.Errorf("%s has another public key than %s", installerFile, publicKeyFile)
 	}
 
-	// Whoever gets the program gets its terms too, and those of the projects
-	// built into it.
-	license, err := os.ReadFile("LICENSE")
-	if err != nil {
-		return err
-	}
-	notices, err := os.ReadFile("THIRD_PARTY_NOTICES.md")
-	if err != nil {
-		return err
-	}
-
 	if err := os.RemoveAll(outDir); err != nil {
 		return err
 	}
@@ -144,9 +133,6 @@ func build(version, keyPath string) error {
 		update.SignatureName: []byte(base64.StdEncoding.EncodeToString(ed25519.Sign(priv, manifest)) + "\n"),
 		"SHA256SUMS":         []byte(sums.String()),
 		"install.sh":         installer,
-		"LICENSE":            license,
-
-		"THIRD_PARTY_NOTICES.md": notices,
 	} {
 		if err := os.WriteFile(filepath.Join(outDir, name), data, 0o644); err != nil {
 			return err

@@ -149,6 +149,8 @@
   "svc_netbios_on_action": "चालू करें",
   "svc_netbios_off_action": "बंद करें",
   "about_title": "परिचय",
+  "about_license": "लाइसेंस",
+  "about_third_party": "तृतीय-पक्ष घटक",
   "update_available": "नया वर्शन: {version}",
   "update_notes": "नया क्या है",
   "update_current": "अप टू डेट, जाँच: {when}",

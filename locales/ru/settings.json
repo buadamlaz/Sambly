@@ -149,6 +149,8 @@
   "svc_netbios_on_action": "Включить",
   "svc_netbios_off_action": "Выключить",
   "about_title": "О программе",
+  "about_license": "Лицензия",
+  "about_third_party": "Сторонние компоненты",
   "update_available": "Новая версия: {version}",
   "update_notes": "Что нового",
   "update_current": "Установлена последняя версия, проверено {when}",

@@ -149,6 +149,8 @@
   "svc_netbios_on_action": "Aktifkan",
   "svc_netbios_off_action": "Nonaktifkan",
   "about_title": "Tentang",
+  "about_license": "Lisensi",
+  "about_third_party": "Komponen pihak ketiga",
   "update_available": "Versi baru: {version}",
   "update_notes": "Yang baru",
   "update_current": "Sudah terbaru, diperiksa {when}",
