@@ -76,7 +76,7 @@ takes the release from a directory instead of GitHub.
 | Path | |
 |---|---|
 | `/opt/sambly/bin/sambly` | the program, web interface included |
-| `/opt/sambly/configs/sambly.local.yaml` | settings, see `CONFIGURATION.md`; then `systemctl restart sambly` |
+| `/opt/sambly/configs/sambly.yaml` | settings, see `CONFIGURATION.md`; then `systemctl restart sambly` |
 | `/opt/sambly/data/` | database: administrator, settings, audit log |
 | `/etc/systemd/system/sambly.service` | the service |
 

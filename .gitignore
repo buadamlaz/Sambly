@@ -10,7 +10,6 @@
 /data/
 .env
 .env.*
-*.local.yaml
 .vscode/
 .idea/
 Thumbs.db

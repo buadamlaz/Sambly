@@ -46,7 +46,7 @@ Turkish.
 ## Running
 
 ```sh
-sudo ./bin/sambly --config configs/sambly.local.yaml
+sudo ./bin/sambly
 ```
 
 - Without a configuration file Sambly runs on built-in defaults
@@ -82,7 +82,7 @@ Wants=network-online.target
 
 [Service]
 WorkingDirectory=/opt/sambly
-ExecStart=/opt/sambly/bin/sambly --config /opt/sambly/configs/sambly.local.yaml
+ExecStart=/opt/sambly/bin/sambly --config /opt/sambly/configs/sambly.yaml
 Restart=on-failure
 UMask=0022
 NoNewPrivileges=yes

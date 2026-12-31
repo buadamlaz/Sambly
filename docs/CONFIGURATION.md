@@ -1,73 +1,132 @@
-# Sambly — Configuration
+# Settings file
 
-Sambly reads a YAML file at the path given by `--config` (default
-`configs/sambly.yaml`). A missing file is not an error: Sambly starts from
-built-in defaults (`internal/config/config.go: defaults()`), which are
-safe for local, single-machine use. Copy `configs/sambly.example.yaml` to
-get a starting point with every field commented.
+Most settings are in the web page under Settings and take effect at once. This
+file holds what has to be known before the page exists, or what must not be
+changed from it: the port, the folders Sambly may open, the proxy in front.
 
-There are no secrets in Sambly's configuration today. Sessions are opaque
-server-side tokens with no signing key to manage (see
-`docs/SECURITY.md`); if a later phase introduces a secret, it must come
-from an environment variable or a protected secret file — never a
-committed YAML value.
+## Where it is and how to change it
 
-## Fields
+| Installed with | File |
+|---|---|
+| `install.sh` | `/opt/sambly/configs/sambly.yaml` |
+| from source | `configs/sambly.yaml`, copied from `configs/sambly.example.yaml` |
+
+```sh
+sudo nano /opt/sambly/configs/sambly.yaml
+sudo systemctl restart sambly
+```
+
+Sambly reads the file once, when it starts, so **every change needs that
+restart**. It takes a few seconds. Samba goes on, its clients stay connected
+and you stay signed in; only an upload or copy that is running in Sambly breaks
+off.
+
+It is YAML: indent with spaces, never tabs, and keep a space after the colon.
+What you leave out has its default. Updating never touches the file.
+
+## All settings
+
+| Setting | Default | What it does |
+|---|---|---|
+| **`server`** | | |
+| `listen` | `"127.0.0.1:7262"` | Address and port of the page. `0.0.0.0` is every network (what `install.sh` sets), `127.0.0.1` only this machine, or one address of the server |
+| `trusted_proxies` | `[]` | Addresses or networks of your reverse proxy. Only from there is `X-Forwarded-For` believed |
+| **`filesystem`** | | |
+| `allowed_dirs` | `["/home", "/mnt"]` | The only folders the file browser and new shares can reach. Full paths; [`"/"` is the whole disk](#opening-the-whole-disk). `install.sh` asks for them |
+| `max_upload_mb` | `2048` | Largest file that can be uploaded, in megabytes |
+| **`security`** | | |
+| `session_idle_timeout` | `"30m"` | Signed out after this long without doing anything. * |
+| `session_absolute_timeout` | `"12h"` | Signed out after this long in any case |
+| `login_max_attempts` | `5` | Wrong passwords before an address is locked out. * |
+| `login_lockout_window` | `"15m"` | How long it stays locked out. * |
+| `cookie_secure` | `false` | `true` once the page is reached over HTTPS only. Signing in over plain HTTP stops working then |
+| **`i18n`** | | |
+| `default_locale` | `"en"` | Language for browsers that haven't chosen one: `en` `tr` `de` `es` `fr` `it` `nl` `pl` `pt-BR` `cs` `uk` `ru` `zh-CN` `ja` `ko` `hi` `id`. * |
+| **`database`** | | |
+| `path` | `"./data/sambly.db"` | Sambly's own database. `install.sh` sets `/opt/sambly/data/sambly.db` |
+| **`samba`** | | |
+| `config_path` | the file smbd uses | Leave it out: Sambly finds the `smb.conf` that smbd uses and follows when it moves. A path here pins one file |
+| **`update`** | | |
+| `source` | GitHub | Web address of a mirror to fetch new versions from, see [Releases](RELEASE.md) |
+
+\* Also in the web page. Once it is changed there, the page wins and the value
+in this file is ignored.
+
+Times are written as `"90s"`, `"15m"`, `"12h"` or `"1h30m"`, and are at least
+one minute.
+
+## Examples
+
+**Add a disk**
+
+```yaml
+filesystem:
+  allowed_dirs:
+    - "/home"
+    - "/srv/samba"
+    - "/mnt/disk2"
+```
+
+**Another port**
 
 ```yaml
 server:
-  listen: "127.0.0.1:7262"      # bind address; keep localhost-only unless
-                                  # you intend LAN/Tailscale/tunnel exposure
-  trusted_proxies: []            # IPs or CIDR ranges allowed to set X-Forwarded-For;
-                                  # empty = never trust forwarded headers
-
-database:
-  path: "./data/sambly.db"
-
-samba:
-  config_path: "/etc/samba/smb.conf" # default: the file smbd uses, see below
-
-filesystem:
-  allowed_dirs: ["/home", "/mnt"]      # absolute paths; "/" = the whole disk, see below
-  max_upload_mb: 2048                  # per uploaded file
-
-security:
-  session_idle_timeout: "30m"
-  session_absolute_timeout: "12h"
-  login_max_attempts: 5
-  login_lockout_window: "15m"
-  cookie_secure: false            # set true once served over HTTPS
-
-i18n:
-  default_locale: "en"
-
-update:
-  source: ""                      # empty = GitHub; see docs/RELEASE.md
+  listen: "0.0.0.0:8080"
 ```
 
-## Validation
+The page is then at `http://your-server:8080`.
 
-`config.Load` rejects a config that:
+**Only from the server itself**, for example through an SSH tunnel
 
-- has a key it does not know (a typo would otherwise be ignored silently);
-- leaves `server.listen`, `database.path` or `i18n.default_locale` empty;
-- lists no `filesystem.allowed_dirs`, or one that is not an absolute path
-  (`*` is not a path; the whole disk is `/`);
-- has a `trusted_proxies` entry that is neither an IP address nor a range;
-- sets a session timeout or lockout window under one minute, or
-  `login_max_attempts` under one;
+```yaml
+server:
+  listen: "127.0.0.1:7262"
+```
 
-Sambly does not start on an invalid configuration.
+**Behind a reverse proxy with HTTPS** (nginx, Caddy, Nginx Proxy Manager)
 
-## Which smb.conf
+```yaml
+server:
+  listen: "127.0.0.1:7262"
+  trusted_proxies: ["127.0.0.1"]
 
-Leave `samba.config_path` out: Sambly then edits the file smbd uses, also when
-that is not `/etc/samba/smb.conf`, and follows when it moves. Another value
-pins one file; if smbd uses a different one, the smb.conf page says so.
+security:
+  cookie_secure: true
+```
 
-The session timeout, lockout, language and a few more values can also be
-changed in the UI (Settings). Those are stored in the database and win over
-this file; stored values that are no longer valid are ignored.
+If the proxy runs in Docker or on another machine it can't reach `127.0.0.1`.
+Then listen on an address it can reach and name the address or network it comes
+from, such as `["172.16.0.0/12"]` for Docker. The proxy itself:
+[Deployment](DEPLOYMENT.md).
+
+**Larger uploads** (10 GB)
+
+```yaml
+filesystem:
+  max_upload_mb: 10240
+```
+
+A reverse proxy in front usually has a limit of its own.
+
+## If Sambly doesn't start
+
+It refuses a file with a mistake rather than starting with something you didn't
+mean. The reason is in the log:
+
+```sh
+sudo journalctl -u sambly -n 20 --no-pager
+```
+
+| Message contains | Cause |
+|---|---|
+| `field ... not found` | A setting is misspelt or stands under the wrong heading |
+| `found character that cannot start any token` | A tab instead of spaces |
+| `must be an absolute path` | A folder in `allowed_dirs` doesn't begin with `/` |
+| `must be at least 1m` | A time is under one minute |
+| `address already in use` | Another program has that port |
+
+A file that is missing altogether is not a mistake: Sambly then starts with the
+defaults, on `127.0.0.1` only.
 
 ## Opening the whole disk
 
@@ -78,11 +137,11 @@ filesystem:
 
 The file browser then starts at the real `/` and every operation works on
 every file, system files included. Sambly runs as root, so nothing else
-holds it back: whoever signs in owns the machine. This is the operator's own
-decision and risk. Never make the port reachable from the internet in this
-mode; use localhost, the LAN or a VPN.
+holds it back: whoever signs in owns the machine. This is your own decision
+and risk. Never make the port reachable from the internet in this mode; use
+localhost, the LAN or a VPN.
 
-Sambly blocks nothing here, but a few things stay as they are:
+A few things stay as they are:
 
 - `/` itself can't be deleted, renamed, moved, copied, packed or given new
   permissions (that would be recursive).
@@ -93,15 +152,14 @@ Sambly blocks nothing here, but a few things stay as they are:
 - The systemd unit still makes `/proc/sys`, `/sys` and the control groups
   read-only.
 
-A warning is written to the log at every start. A change needs a restart:
-`systemctl restart sambly`.
+A warning is written to the log at every start.
 
-## CLI flags
+## Command line
 
-| Flag | Default | Purpose |
+| Option | Default | |
 |---|---|---|
-| `--config` | `configs/sambly.yaml` | Path to the YAML configuration file |
-| `--web` | | Serve the interface from this directory instead of the built-in one (development; switches off updating from the interface) |
-| `--check <db copy>` | | Only check that this version can run with `--config` and a copy of the database; used by an update |
-| `--version` | | Print the version and exit |
-| `--licenses` | | Print the license and those of the projects built in, and exit |
+| `--config <file>` | `configs/sambly.yaml` | the settings file |
+| `--web <folder>` | | serve the interface from this folder instead of the built-in one (development; switches off updating from the page) |
+| `--check <db copy>` | | only check that this version can run with `--config` and a copy of the database; used by an update |
+| `--version` | | print the version |
+| `--licenses` | | print the license and those of the projects built in |

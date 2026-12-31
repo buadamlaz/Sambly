@@ -14,7 +14,7 @@ set -Eeuo pipefail
 GO_VERSION=1.27.5
 APP=/opt/sambly
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-CONF="$APP/configs/sambly.local.yaml"
+CONF="$APP/configs/sambly.yaml"
 GO_DIR="/usr/local/go-$GO_VERSION"
 # Port: argument, else the already installed one, else 7262.
 PORT="${1:-}"

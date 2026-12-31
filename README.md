@@ -158,7 +158,7 @@ leave the word out. Everything else that is missing the installer adds itself.
 </p>
 
 The installer asks for a language and three things: the port, the folders
-Sambly may open, and the administrator's name and password. It installs Samba
+Sambly may open, and the administrator's username and password. It installs Samba
 if it is missing, checks the signature of the download and starts the service.
 Then open `http://your-server:7262`.
 
@@ -264,8 +264,8 @@ Needs [Go 1.27 or newer](https://go.dev/dl/), Samba and `iproute2`;
 git clone https://github.com/buadamlaz/Sambly.git
 cd Sambly
 go build -o bin/sambly ./cmd/sambly
-cp configs/sambly.example.yaml configs/sambly.local.yaml   # edit allowed_dirs
-sudo ./bin/sambly --config configs/sambly.local.yaml
+cp configs/sambly.example.yaml configs/sambly.yaml   # edit allowed_dirs
+sudo ./bin/sambly
 ```
 
 Then open `http://localhost:7262` on the server and create the administrator.
