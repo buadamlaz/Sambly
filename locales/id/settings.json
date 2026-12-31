@@ -26,7 +26,7 @@
   "alerts_group_title": "Peringatan penyimpanan",
   "alerts_group_sub": "Dasbor memberi peringatan begitu disk terisi sebanyak ini; layar Folder bersama dan Pemantauan memakai batas yang sama.",
   "alerts_diskalert_label": "Ambang peringatan kapasitas",
-  "alerts_diskalert_body": "Di bawah 70%, peringatan akan terus muncul pada kebanyakan pool; di atas 90%, waktu untuk bertindak tinggal sedikit.",
+  "alerts_diskalert_body": "Peringatan muncul saat disk terisi hingga batas ini.",
   "value_samba_default": "(Default Samba)",
   "svc_group_title": "Layanan Samba",
   "svc_group_sub": "Memulai, menghentikan, dan memulai ulang layanan dicatat dalam log audit.",

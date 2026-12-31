@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { useRoute } from 'vue-router'
 import { api } from '../api'
 import { useI18n } from '../i18n'
 import { useSettings } from '../settings'
@@ -56,6 +57,8 @@ const host = ref({
 })
 
 const volumes = ref([])
+const volumesCard = ref(null)
+const route = useRoute()
 
 let pollTimer = null
 
@@ -379,12 +382,30 @@ function tempHover() {
   return { x: `${(xr * 100).toFixed(2)}%`, ago: agoLabel(n - 1 - i), tipLeft: side.left, tipRight: side.right, rows }
 }
 
+// The dashboard's disk warning leads here. The cards above grow while they
+// load, so stay on the volumes until that is over or the user scrolls.
+let follow = null
+function stopFollowing() {
+  if (!follow) return
+  follow.disconnect()
+  follow = null
+  for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) window.removeEventListener(e, stopFollowing)
+}
+function followVolumes() {
+  follow = new ResizeObserver(() => { if (volumesCard.value) volumesCard.value.scrollIntoView({ block: 'end' }) })
+  follow.observe(volumesCard.value.parentElement)
+  for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) window.addEventListener(e, stopFollowing, { passive: true })
+  setTimeout(stopFollowing, 4000)
+}
+
 onMounted(() => {
+  if (route.hash === '#volumes') followVolumes()
   loadAll()
   loadVolumes()
   pollTimer = setInterval(loadAll, 2000)
 })
 onUnmounted(() => {
+  stopFollowing()
   if (pollTimer) clearInterval(pollTimer)
 })
 </script>
@@ -481,7 +502,7 @@ onUnmounted(() => {
 
     <SmartDiskCard />
 
-    <div class="card">
+    <div ref="volumesCard" class="card">
       <div class="card-row-head">
         <div class="card-title">{{ t('monitoring.volumes_title') }}</div>
       </div>

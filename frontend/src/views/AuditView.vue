@@ -137,7 +137,7 @@ function pickPerPage(n) {
   // A bigger page makes the table taller -- scroll down to the pager's
   // new position so picking 100/200 doesn't just leave the view sitting
   // wherever it happened to be.
-  load().then(() => nextTick(() => pagerEl.value?.scrollIntoView({ behavior: 'smooth', block: 'end' })))
+  load().then(() => nextTick(() => pagerEl.value?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'end' })))
 }
 
 function goToPage(p) {

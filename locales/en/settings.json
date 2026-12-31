@@ -26,7 +26,7 @@
   "alerts_group_title": "Storage alerts",
   "alerts_group_sub": "The dashboard warns once a disk is this full; the Shares and Monitoring screens use the same limit.",
   "alerts_diskalert_label": "Capacity warning threshold",
-  "alerts_diskalert_body": "Below 70% the warning would be permanent on most pools; above 90% leaves little time to react.",
+  "alerts_diskalert_body": "A warning appears once a disk is this full.",
   "value_samba_default": "(Samba default)",
   "svc_group_title": "Samba services",
   "svc_group_sub": "Starting, stopping and restarting a service is recorded in the audit log.",

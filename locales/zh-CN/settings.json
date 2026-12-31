@@ -26,7 +26,7 @@
   "alerts_group_title": "存储警报",
   "alerts_group_sub": "磁盘用量达到此比例时，仪表板会发出警告；“共享”和“监控”页面使用相同的阈值。",
   "alerts_diskalert_label": "容量警告阈值",
-  "alerts_diskalert_body": "低于 70% 时，大多数存储池会一直显示警告；高于 90% 时，留给您处理的时间很少。",
+  "alerts_diskalert_body": "磁盘使用率达到此值时会显示警告。",
   "value_samba_default": "（Samba 默认值）",
   "svc_group_title": "Samba 服务",
   "svc_group_sub": "启动、停止和重启服务都会记录在审计日志中。",

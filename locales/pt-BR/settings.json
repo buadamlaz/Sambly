@@ -26,7 +26,7 @@
   "alerts_group_title": "Alertas de armazenamento",
   "alerts_group_sub": "O painel avisa quando um disco atinge esta ocupação; as telas Compartilhamentos e Monitoramento usam o mesmo limite.",
   "alerts_diskalert_label": "Limite de aviso de capacidade",
-  "alerts_diskalert_body": "Abaixo de 70%, o aviso seria permanente na maioria dos pools; acima de 90%, sobra pouco tempo para reagir.",
+  "alerts_diskalert_body": "Um aviso aparece quando um disco atinge este nível de ocupação.",
   "value_samba_default": "(padrão do Samba)",
   "svc_group_title": "Serviços do Samba",
   "svc_group_sub": "Iniciar, parar e reiniciar um serviço fica gravado no registro de auditoria.",

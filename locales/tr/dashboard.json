@@ -24,7 +24,7 @@
   "not_detected": "Tespit edilemedi",
   "smbd_detail": "SMB dosya sunucusu",
   "nmbd_detail": "NetBIOS ad servisi",
-  "disk_warn_title": "{share} disk kapasitesinin %{pct} kadarını kullanıyor",
+  "disk_warn_title": "{share}: disk %{pct} dolu",
   "disk_warn_body": "{path} yolunun bulunduğu disk bölümünde boş alan azalıyor.",
   "disk_warn_review": "Depolamayı incele",
   "stat_shares": "Paylaşımlar",

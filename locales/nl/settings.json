@@ -26,7 +26,7 @@
   "alerts_group_title": "Opslagwaarschuwingen",
   "alerts_group_sub": "Het dashboard waarschuwt zodra een schijf zo vol is; de schermen Shares en Monitoring gebruiken dezelfde grens.",
   "alerts_diskalert_label": "Waarschuwingsgrens voor capaciteit",
-  "alerts_diskalert_body": "Onder 70% zou de waarschuwing bij de meeste pools permanent zijn; boven 90% blijft er weinig tijd over om te reageren.",
+  "alerts_diskalert_body": "Zodra een schijf zo vol is, verschijnt er een waarschuwing.",
   "value_samba_default": "(Samba-standaard)",
   "svc_group_title": "Samba-diensten",
   "svc_group_sub": "Het starten, stoppen en opnieuw starten van een dienst wordt vastgelegd in het auditlog.",

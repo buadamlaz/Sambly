@@ -26,7 +26,7 @@
   "alerts_group_title": "Alerty pamięci masowej",
   "alerts_group_sub": "Pulpit ostrzega, gdy dysk zapełni się do tego poziomu; ekrany Udziały i Monitorowanie używają tego samego progu.",
   "alerts_diskalert_label": "Próg ostrzeżenia o zapełnieniu",
-  "alerts_diskalert_body": "Poniżej 70% ostrzeżenie byłoby stałe na większości pul; powyżej 90% zostaje mało czasu na reakcję.",
+  "alerts_diskalert_body": "Gdy dysk zapełni się do tego poziomu, pojawi się ostrzeżenie.",
   "value_samba_default": "(domyślne Samby)",
   "svc_group_title": "Usługi Samby",
   "svc_group_sub": "Uruchamianie, zatrzymywanie i ponowne uruchamianie usługi jest zapisywane w dzienniku audytu.",

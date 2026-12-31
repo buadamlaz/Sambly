@@ -367,7 +367,9 @@
    (reported live, screenshot attached), and the file list itself
    (.fb-card) has had no such cap since the earlier 2K max-width fix --
    the editor should fill the same space, not read as narrower. */
-.editor-modal{width:100%;height:min(680px,100%);background:var(--surface);border:1px solid var(--border);border-radius:15px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;overflow:hidden;animation:pop .15s ease-out}
+/* Only fades in: the editor measures its text while the dialog opens, and would
+   get the sizes of a dialog that is still growing. */
+.editor-modal{width:100%;height:min(680px,100%);background:var(--surface);border:1px solid var(--border);border-radius:15px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;overflow:hidden;animation:fade .15s ease-out}
 .editor-modal-header{padding:13px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:11px;flex:none}
 .editor-modal-name{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .editor-modal-meta{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--text3)}
@@ -996,9 +998,14 @@ h1.page-title{margin:0}
   .settings-group-title{overflow-wrap:anywhere}
 }
 
-/* Whoever asks the system for less motion gets none here. */
+/* Whoever asks the system for less motion gets none here, except for the small
+   signs that something is still going on. No transition at all rather than a
+   very short one: that would start one for every change, and scripts would
+   measure the old position for a frame. */
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  *,*::before,*::after{scroll-behavior:auto!important}
+  :not(.spin,.fb-upload-fill-indeterminate),::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+  :not(.fb-upload-fill),::before,::after{transition:none!important}
 }
 
 .ug-grid>*{scroll-margin-top:70px}

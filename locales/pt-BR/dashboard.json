@@ -24,7 +24,7 @@
   "not_detected": "Não detectado",
   "smbd_detail": "Servidor de arquivos SMB",
   "nmbd_detail": "Serviço de nomes NetBIOS",
-  "disk_warn_title": "{share} está com {pct}% da capacidade do disco",
+  "disk_warn_title": "{share}: disco com {pct}% da capacidade em uso",
   "disk_warn_body": "O sistema de arquivos que contém {path} está com pouco espaço livre.",
   "disk_warn_review": "Verificar armazenamento",
   "stat_shares": "Compartilhamentos",

@@ -26,7 +26,7 @@
   "alerts_group_title": "Upozornění na úložiště",
   "alerts_group_sub": "Nástěnka upozorní, jakmile je disk takto zaplněný; stejný limit používají obrazovky Sdílené složky a Monitorování.",
   "alerts_diskalert_label": "Práh upozornění na kapacitu",
-  "alerts_diskalert_body": "Pod 70 % by bylo upozornění na většině úložišť trvalé; nad 90 % zbývá málo času na reakci.",
+  "alerts_diskalert_body": "Jakmile se disk zaplní na tuto úroveň, zobrazí se upozornění.",
   "value_samba_default": "(výchozí v Sambě)",
   "svc_group_title": "Služby Samby",
   "svc_group_sub": "Spuštění, zastavení a restart služby se zaznamenává do protokolu auditu.",

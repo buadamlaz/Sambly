@@ -26,7 +26,7 @@
   "alerts_group_title": "ストレージの警告",
   "alerts_group_sub": "ディスクの使用率がこの値に達すると、ダッシュボードに警告が表示されます。「共有」画面と「モニタリング」画面でも同じ基準を使用します。",
   "alerts_diskalert_label": "使用率の警告しきい値",
-  "alerts_diskalert_body": "70% 未満にすると、ほとんどのプールで警告が常に表示されます。90% を超えると、対応する時間がほとんどありません。",
+  "alerts_diskalert_body": "ディスクの使用率がこの値に達すると警告を表示します。",
   "value_samba_default": "（Samba の既定値）",
   "svc_group_title": "Samba サービス",
   "svc_group_sub": "サービスの開始、停止、再起動は監査ログに記録されます。",

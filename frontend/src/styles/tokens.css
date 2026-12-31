@@ -90,4 +90,5 @@ input:focus,button:focus-visible,select:focus{outline:2px solid var(--brand);out
 
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}

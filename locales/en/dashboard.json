@@ -24,7 +24,7 @@
   "not_detected": "Not detected",
   "smbd_detail": "SMB file server",
   "nmbd_detail": "NetBIOS name service",
-  "disk_warn_title": "{share} is at {pct}% disk capacity",
+  "disk_warn_title": "{share}: disk is {pct}% full",
   "disk_warn_body": "The filesystem backing {path} is running low on free space.",
   "disk_warn_review": "Review storage",
   "stat_shares": "Shares",

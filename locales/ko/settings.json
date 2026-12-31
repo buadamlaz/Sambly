@@ -26,7 +26,7 @@
   "alerts_group_title": "저장소 알림",
   "alerts_group_sub": "디스크 사용률이 이 값에 도달하면 대시보드에 경고가 표시됩니다. 공유 및 모니터링 화면에도 같은 한도가 적용됩니다.",
   "alerts_diskalert_label": "용량 경고 임계값",
-  "alerts_diskalert_body": "70% 미만이면 대부분의 풀에서 경고가 항상 표시되고, 90%를 초과하면 대응할 시간이 거의 없습니다.",
+  "alerts_diskalert_body": "디스크 사용률이 이 값에 도달하면 경고가 표시됩니다.",
   "value_samba_default": "(Samba 기본값)",
   "svc_group_title": "Samba 서비스",
   "svc_group_sub": "서비스의 시작, 중지, 다시 시작은 감사 로그에 기록됩니다.",

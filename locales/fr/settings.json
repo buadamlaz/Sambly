@@ -26,7 +26,7 @@
   "alerts_group_title": "Alertes de stockage",
   "alerts_group_sub": "Le tableau de bord avertit dès qu'un disque atteint ce taux de remplissage ; les écrans Partages et Surveillance utilisent la même limite.",
   "alerts_diskalert_label": "Seuil d'alerte de capacité",
-  "alerts_diskalert_body": "En dessous de 70 %, l'avertissement serait permanent sur la plupart des pools ; au-dessus de 90 %, il reste peu de temps pour réagir.",
+  "alerts_diskalert_body": "Un avertissement s'affiche dès qu'un disque atteint ce taux de remplissage.",
   "value_samba_default": "(valeur par défaut de Samba)",
   "svc_group_title": "Services Samba",
   "svc_group_sub": "Le démarrage, l'arrêt et le redémarrage d'un service sont enregistrés dans le journal d'audit.",

@@ -26,7 +26,7 @@
   "alerts_group_title": "Avvisi di spazio",
   "alerts_group_sub": "La dashboard avvisa quando un disco raggiunge questo riempimento; le schermate Condivisioni e Monitoraggio usano lo stesso limite.",
   "alerts_diskalert_label": "Soglia di avviso per la capacità",
-  "alerts_diskalert_body": "Sotto il 70% l'avviso sarebbe permanente sulla maggior parte dei pool; sopra il 90% resta poco tempo per reagire.",
+  "alerts_diskalert_body": "Quando un disco raggiunge questo livello di riempimento, compare un avviso.",
   "value_samba_default": "(valore predefinito di Samba)",
   "svc_group_title": "Servizi Samba",
   "svc_group_sub": "L'avvio, l'arresto e il riavvio di un servizio vengono annotati nel registro di controllo.",

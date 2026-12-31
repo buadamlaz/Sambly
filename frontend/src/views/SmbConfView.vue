@@ -324,7 +324,7 @@ async function restoreBackup(b) {
       <button type="button" class="smbc-tool-btn" :disabled="cleaning" :title="t('smbconf.clean_hint')" @click="cleanComments">{{ t('smbconf.clean_button') }}</button>
       <button type="button" class="smbc-tool-btn" @click="backupsOpen = true">{{ t('smbconf.backups_button') }}<span v-if="backups.length" class="smbc-count">{{ backups.length }}</span></button>
       <button type="button" class="smbc-tool-btn" :disabled="validating" @click="runValidate">
-        <Icon name="loader-circle" :size="14" v-if="validating" style="animation:spin .8s linear infinite" />
+        <Icon name="loader-circle" :size="14" v-if="validating" class="spin" />
         {{ validating ? t('smbconf.validating_button') : t('smbconf.validate_button') }}
       </button>
       <button type="button" class="smbc-apply-btn" :disabled="!dirty || applying" @click="confirmApply">{{ t('smbconf.apply_button') }}</button>

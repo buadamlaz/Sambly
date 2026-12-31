@@ -185,8 +185,8 @@ const netAreaPath = computed(() =>
 // itself (Monitoring's Volumes list, read-only mounts left out). ----
 const warnDisk = computed(() => {
   const fullest = (list) => list.filter((x) => diskLevel(x.pct)).sort((a, b) => b.pct - a.pct)[0]
-  return fullest(shares.value.filter((s) => s.enabled).map((s) => ({ name: s.name, path: s.path, pct: s.disk_used_percent, to: 'shares' })))
-    || fullest(volumes.value.filter((v) => !v.read_only).map((v) => ({ name: v.mount_point, path: v.mount_point, pct: v.used_percent, to: 'monitoring' })))
+  return fullest(shares.value.filter((s) => s.enabled).map((s) => ({ name: s.name, path: s.path, pct: s.disk_used_percent })))
+    || fullest(volumes.value.filter((v) => !v.read_only).map((v) => ({ name: v.mount_point, path: v.mount_point, pct: v.used_percent })))
 })
 
 // ---- Storage stat tile: real aggregate across every physical volume
@@ -329,7 +329,7 @@ onUnmounted(() => {
         <div class="dash-warn-title">{{ t('dashboard.disk_warn_title', { share: warnDisk.name, pct: warnDisk.pct }) }}</div>
         <div class="dash-warn-text">{{ t('dashboard.disk_warn_body', { path: warnDisk.path }) }}</div>
       </div>
-      <button type="button" class="dash-warn-btn" @click="router.push({ name: warnDisk.to })">{{ t('dashboard.disk_warn_review') }}</button>
+      <button type="button" class="dash-warn-btn" @click="router.push({ name: 'monitoring', hash: '#volumes' })">{{ t('dashboard.disk_warn_review') }}</button>
     </div>
 
     <div class="dash-stats">

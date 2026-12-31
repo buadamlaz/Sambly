@@ -26,7 +26,7 @@
   "alerts_group_title": "Speicherplatzwarnungen",
   "alerts_group_sub": "Das Dashboard warnt, sobald ein Datenträger so voll ist; „Freigaben“ und „Monitoring“ verwenden denselben Grenzwert.",
   "alerts_diskalert_label": "Warnschwelle für die Belegung",
-  "alerts_diskalert_body": "Unter 70 % stünde die Warnung bei den meisten Speicherpools dauerhaft an; über 90 % bleibt wenig Zeit zum Reagieren.",
+  "alerts_diskalert_body": "Sobald ein Datenträger so voll ist, erscheint eine Warnung.",
   "value_samba_default": "(Samba-Standard)",
   "svc_group_title": "Samba-Dienste",
   "svc_group_sub": "Starten, Stoppen und Neustarten eines Dienstes wird im Audit-Protokoll aufgezeichnet.",

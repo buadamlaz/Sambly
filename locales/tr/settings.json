@@ -26,7 +26,7 @@
   "alerts_group_title": "Depolama uyarıları",
   "alerts_group_sub": "Bir disk bu doluluğa ulaşınca Gösterge Paneli uyarır; Paylaşımlar ve İzleme ekranları da aynı sınırı kullanır.",
   "alerts_diskalert_label": "Kapasite uyarı eşiği",
-  "alerts_diskalert_body": "%70'in altında çoğu disk bölümünde uyarı sürekli görünür kalır; %90'ın üzerinde tepki vermek için çok az zaman kalır.",
+  "alerts_diskalert_body": "Bir disk bu orana kadar dolunca uyarı görünür.",
   "value_samba_default": "(Samba varsayılanı)",
   "svc_group_title": "Samba servisleri",
   "svc_group_sub": "Servis başlatma, durdurma ve yeniden başlatma işlemleri denetim günlüğüne yazılır.",
