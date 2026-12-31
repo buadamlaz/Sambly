@@ -50,7 +50,9 @@ async function load() {
     devices.value = res.devices || []
     scannedAt.value = res.scanned_at || null
     if (!devices.value.some((d) => d.device === selectedDevice.value)) {
-      selectedDevice.value = devices.value.length ? devices.value[0].device : ''
+      const first = devices.value.find((d) => d.health === 'FAILED')
+        || devices.value.find((d) => d.status === 'available') || devices.value[0]
+      selectedDevice.value = first ? first.device : ''
     }
   } catch (err) {
     // Informational only -- leave the last known state on screen rather
@@ -165,41 +167,41 @@ const statusMessage = computed(() => {
       return ''
   }
 })
+// Nothing but that message to show: one line instead of the whole card.
+const readable = computed(() => current.value?.status === 'available')
+const aboutDisk = computed(() => {
+  const d = current.value
+  return d ? [d.model, selectorSub(d)].filter(Boolean).join(' · ') || d.device : ''
+})
 const healthFailedWarning = computed(() => current.value?.status === 'available' && current.value?.health === 'FAILED')
 
-const overallText = computed(() => {
-  const d = current.value
-  if (!d) return ''
-  if (d.status === 'available') return d.health
-  return '—'
-})
-
+// A disk need not report everything; what it leaves out is left out here too.
 const io = computed(() => {
   const d = current.value
   if (!d) return []
   return [
     {
-      key: 'read', label: t('monitoring.smart_tile_read'), value: formatSize(d.total_read_bytes), color: 'var(--info)',
+      key: 'read', bytes: d.total_read_bytes, label: t('monitoring.smart_tile_read'), value: formatSize(d.total_read_bytes), color: 'var(--info)',
       icon: 'arrow-down-to-line',
     },
     {
-      key: 'written', label: t('monitoring.smart_tile_written'), value: formatSize(d.total_written_bytes), color: 'var(--brand)',
+      key: 'written', bytes: d.total_written_bytes, label: t('monitoring.smart_tile_written'), value: formatSize(d.total_written_bytes), color: 'var(--brand)',
       icon: 'arrow-up-from-line',
     },
-  ]
+  ].filter((tile) => tile.bytes != null)
 })
 
 const facts = computed(() => {
   const d = current.value
   if (!d) return []
   return [
-    { key: 'temp', label: t('monitoring.smart_fact_temperature'), value: d.temperature_c != null ? `${d.temperature_c} °C` : '—', danger: d.temperature_c != null && d.temperature_c >= 50 },
-    { key: 'poweron', label: t('monitoring.smart_fact_poweron'), value: d.power_on_hours != null ? `${d.power_on_hours} ${t('monitoring.smart_hours_unit')}` : '—' },
-    { key: 'capacity', label: t('monitoring.smart_fact_capacity'), value: formatSize(d.capacity_bytes) },
-    { key: 'interface', label: t('monitoring.smart_fact_interface'), value: d.interface || '—' },
-    { key: 'firmware', label: t('monitoring.smart_fact_firmware'), value: d.firmware_version || '—' },
-    { key: 'serial', label: t('monitoring.smart_fact_serial'), value: d.serial || '—' },
-  ]
+    { key: 'temp', label: t('monitoring.smart_fact_temperature'), value: d.temperature_c != null && `${d.temperature_c} °C`, danger: d.temperature_c != null && d.temperature_c >= 50 },
+    { key: 'poweron', label: t('monitoring.smart_fact_poweron'), value: d.power_on_hours != null && `${d.power_on_hours} ${t('monitoring.smart_hours_unit')}` },
+    { key: 'capacity', label: t('monitoring.smart_fact_capacity'), value: d.capacity_bytes && formatSize(d.capacity_bytes) },
+    { key: 'interface', label: t('monitoring.smart_fact_interface'), value: d.interface },
+    { key: 'firmware', label: t('monitoring.smart_fact_firmware'), value: d.firmware_version },
+    { key: 'serial', label: t('monitoring.smart_fact_serial'), value: d.serial },
+  ].filter((f) => f.value)
 })
 
 // A simplified two-column view (Attribute/Value) without the
@@ -228,14 +230,9 @@ const attrRows = computed(() => {
   const d = current.value
   if (!d) return []
   if (d.nvme) {
-    return NVME_FIELDS.map(([name, key, dangerIfPositive]) => {
-      const v = d.nvme[key]
-      const has = v !== undefined && v !== null
-      return {
-        key: name, name, value: has ? String(v) : '—',
-        danger: dangerIfPositive && has && Number(v) > 0,
-      }
-    })
+    return NVME_FIELDS.filter(([, key]) => d.nvme[key] != null).map(([name, key, dangerIfPositive]) => ({
+      key: name, name, value: String(d.nvme[key]), danger: dangerIfPositive && Number(d.nvme[key]) > 0,
+    }))
   }
   if (d.attributes) {
     return d.attributes.map((a) => ({
@@ -290,11 +287,18 @@ const attrRows = computed(() => {
       <p>{{ t('monitoring.smart_no_devices') }}</p>
     </div>
 
+    <div v-else-if="!readable" class="smart-none">
+      <span class="smart-none-icon" :style="{ background: toneOf(current).soft, color: toneOf(current).dot }"><Icon name="hard-drive" :size="17" /></span>
+      <div class="smart-none-text">
+        <div class="smart-none-title">{{ statusMessage }}</div>
+        <div class="smart-none-sub">{{ aboutDisk }}</div>
+      </div>
+    </div>
+
     <template v-else>
-      <p v-if="statusMessage" class="smart-status-note">{{ statusMessage }}</p>
       <p v-if="healthFailedWarning" class="smart-status-note smart-status-note-danger">{{ t('monitoring.smart_health_failed_warning') }}</p>
 
-      <div class="smart-body">
+      <div class="smart-body" :class="{ single: !attrRows.length }">
         <div class="smart-left" :ref="observeLeft">
           <div style="display:flex;flex-direction:column;gap:8px">
             <div class="smart-health-head">
@@ -303,18 +307,18 @@ const attrRows = computed(() => {
                 <span class="smart-health-pill-dot" :style="{ background: toneOf(current).dot }"></span>{{ statusLabel(current) }}
               </span>
             </div>
-            <div class="smart-health-row">
-              <span class="smart-health-value" :style="{ color: toneOf(current).text }">{{ current.health_percent != null ? current.health_percent : '—' }}</span>
-              <span v-if="current.health_percent != null" class="smart-health-unit" :style="{ color: toneOf(current).text }">%</span>
+            <div v-if="current.health_percent != null" class="smart-health-row">
+              <span class="smart-health-value" :style="{ color: toneOf(current).text }">{{ current.health_percent }}</span>
+              <span class="smart-health-unit" :style="{ color: toneOf(current).text }">%</span>
               <span style="flex:1"></span>
-              <span class="smart-health-overall">{{ overallText }}</span>
+              <span class="smart-health-overall">{{ current.health }}</span>
             </div>
-            <div class="smart-health-bar">
-              <div class="smart-health-bar-fill" :style="{ width: (current.health_percent ?? 0) + '%', background: toneOf(current).dot }"></div>
+            <div v-if="current.health_percent != null" class="smart-health-bar">
+              <div class="smart-health-bar-fill" :style="{ width: current.health_percent + '%', background: toneOf(current).dot }"></div>
             </div>
           </div>
 
-          <div class="smart-io-grid">
+          <div v-if="io.length" class="smart-io-grid">
             <div v-for="tile in io" :key="tile.key" class="smart-io-tile">
               <div class="smart-io-head" :style="{ color: tile.color }">
                 <Icon :name="tile.icon" :size="14" />
@@ -333,7 +337,7 @@ const attrRows = computed(() => {
           </div>
         </div>
 
-        <div class="smart-right" :style="{ maxHeight: leftHeight ? leftHeight + 'px' : null }">
+        <div v-if="attrRows.length" class="smart-right" :style="{ maxHeight: leftHeight ? leftHeight + 'px' : null }">
           <div class="smart-attr-head">
             <div>{{ t('monitoring.smart_col_attribute') }}</div>
             <div>{{ t('monitoring.smart_col_value') }}</div>

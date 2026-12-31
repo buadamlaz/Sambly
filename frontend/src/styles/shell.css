@@ -717,6 +717,8 @@
 .smart-selector-item-status{flex:none;font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 
 .smart-body{display:grid;grid-template-columns:minmax(0,288px) minmax(0,1fr)}
+.smart-body.single{grid-template-columns:1fr}
+.smart-body.single .smart-left{border-right:0}
 @media (max-width:760px){.smart-body{grid-template-columns:1fr}}
 
 .smart-left{padding:16px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -760,7 +762,16 @@
 .smart-attr-value{text-align:right;font-weight:600;color:var(--text);padding-right:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .smart-attr-value.danger{color:var(--warn)}
 
-.smart-status-note{margin:0;padding:0 16px 12px;font-size:11.5px;font-weight:600;color:var(--text2);line-height:1.5}
+/* The menu of disks is longer than the card can be. */
+.smart-card{overflow:visible;position:relative;z-index:1}
+.smart-right{border-bottom-right-radius:12px;overflow:hidden}
+.smart-none{display:flex;align-items:center;gap:13px;padding:15px 16px}
+.smart-none-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+.smart-none-text{min-width:0}
+.smart-none-title{font-size:12.5px;font-weight:700;line-height:1.45}
+.smart-none-sub{font-size:11px;font-weight:500;color:var(--text3);margin-top:3px;overflow-wrap:anywhere}
+
+.smart-status-note{margin:0;padding:12px 16px;border-bottom:1px solid var(--border);font-size:11.5px;font-weight:600;color:var(--text2);line-height:1.5}
 .smart-status-note-danger{color:var(--err-text)}
 
 /* ---------- Logs ---------- */
