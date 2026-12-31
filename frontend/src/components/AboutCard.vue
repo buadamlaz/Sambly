@@ -13,8 +13,6 @@ import Toggle from './Toggle.vue'
 defineProps({ checkDaily: { type: Boolean, required: true } })
 defineEmits(['toggle'])
 
-const REPO = 'https://github.com/buadamlaz/Sambly/blob/main/'
-
 const { t } = useI18n()
 const { show: toast } = useToast()
 const { show: confirmShow } = useConfirm()
@@ -38,21 +36,34 @@ const failure = computed(() => {
   if (s.install_error) return t('settings.update_error_' + s.install_error)
   // Until there is another release to try.
   if (s.last && !s.last.ok && s.last.from === s.version && (!s.latest || s.latest === s.last.to)) return t('settings.update_rolled_back', { to: 'v' + s.last.to, from: 'v' + s.last.from })
-  return s.check_error ? t('settings.update_error_' + s.check_error) : ''
+  return s.check_error && s.available ? t('settings.update_error_' + s.check_error) : ''
 })
 const line = computed(() => {
   const s = u.value
   if (!s) return ''
   if (waiting.value) return t('settings.update_installing', { version: 'v' + waiting.value })
   if (s.unsupported) return t('settings.update_unsupported_' + s.unsupported)
-  if (s.available) return t('settings.update_available', { version: 'v' + s.latest })
-  if (!s.checked_at) return t('settings.update_not_checked')
-  return s.latest ? t('settings.update_current', { when: formatDate(s.checked_at) }) : ''
+  if (s.check_error && !s.available) {
+    return [t('settings.update_error_' + s.check_error), s.checked_at && t('settings.update_checked_ok', { when: formatDate(s.checked_at) })].filter(Boolean).join(' ')
+  }
+  return s.checked_at ? t('settings.update_checked', { when: formatDate(s.checked_at) }) : t('settings.update_not_checked')
+})
+// The badge beside the version: how it stands, at a glance.
+const state = computed(() => {
+  const s = u.value
+  if (!s || s.unsupported) return null
+  if (waiting.value) return { tone: 'busy', icon: 'loader-circle', text: t('settings.update_busy') }
+  if (check.busy.value) return { tone: 'busy', icon: 'loader-circle', text: t('settings.update_checking') }
+  if (s.available) return { tone: 'new', icon: 'arrow-up', text: t('settings.update_available', { version: 'v' + s.latest }) }
+  if (s.check_error) return { tone: 'warn', icon: 'triangle-alert', text: t('settings.update_check_failed') }
+  return s.checked_at ? { tone: 'ok', icon: 'check', text: t('settings.update_current') } : null
 })
 
 const check = once(async () => {
   try {
-    u.value = await api.post('/api/v1/update/check')
+    // Mostly answered at once: long enough to see that something happened.
+    const [res] = await Promise.all([api.post('/api/v1/update/check'), new Promise((ok) => setTimeout(ok, 700))])
+    u.value = res
   } catch (err) {
     toast(t('common.error_title'), err.message, 'err')
   }
@@ -103,10 +114,14 @@ function follow(version) {
     <div class="settings-group-body">
       <div class="settings-item-row">
         <div style="flex:1;min-width:0">
-          <div class="settings-item-label">{{ name }}</div>
-          <div class="settings-item-body" aria-live="polite">
-            {{ line }}
-            <a v-if="u && u.available && !waiting" :href="u.notes_url" target="_blank" rel="noopener noreferrer" class="about-notes">{{ t('settings.update_notes') }}</a>
+          <div class="about-version">
+            <span class="settings-item-label">{{ name }}</span>
+            <span aria-live="polite">
+              <span v-if="state" class="about-badge" :class="'about-badge-' + state.tone"><Icon :name="state.icon" :size="12" bold :class="{ spin: state.tone === 'busy' }" />{{ state.text }}</span>
+            </span>
+          </div>
+          <div class="settings-item-body">
+            <template v-if="u && u.available && !waiting"><a :href="u.notes_url" target="_blank" rel="noopener noreferrer" class="about-notes">{{ t('settings.update_notes') }}</a> · </template>{{ line }}
           </div>
           <div v-if="failure && !waiting" class="settings-item-body about-failure">{{ failure }}</div>
         </div>
@@ -124,10 +139,7 @@ function follow(version) {
       </div>
       <div class="settings-item-row">
         <div class="settings-item-label" style="flex:1;min-width:0">{{ t('settings.about_license') }}</div>
-        <span class="about-links">
-          <a :href="REPO + 'LICENSE'" target="_blank" rel="noopener noreferrer">PolyForm Shield 1.0.0</a>
-          <a :href="REPO + 'THIRD_PARTY_NOTICES.md'" target="_blank" rel="noopener noreferrer">{{ t('settings.about_third_party') }}</a>
-        </span>
+        <a href="https://github.com/buadamlaz/Sambly/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="about-link">PolyForm Shield 1.0.0</a>
       </div>
       <div v-if="u && !u.unsupported" class="settings-item-row">
         <div style="flex:1;min-width:0">

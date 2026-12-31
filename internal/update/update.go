@@ -53,7 +53,7 @@ type Updater struct {
 
 	mu         sync.Mutex
 	latest     *Manifest
-	checkedAt  time.Time
+	checkedAt  time.Time // the last check that worked
 	checkErr   error
 	installing string
 	installErr error
@@ -118,8 +118,9 @@ func (u *Updater) Check(ctx context.Context) error {
 	m, err := u.fetchManifest(ctx)
 	u.mu.Lock()
 	defer u.mu.Unlock()
-	u.checkedAt, u.checkErr = time.Now(), err
+	u.checkErr = err
 	if err == nil {
+		u.checkedAt = time.Now()
 		u.latest = &m
 	}
 	return err

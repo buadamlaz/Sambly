@@ -111,7 +111,7 @@ asks: that is what `POST /api/v1/auth/logout` is for.
   RFC3339 | null, "check_error", "installing": version or "",
   "install_error", "last": {"from", "to", "ok"} | null}`. The errors are ""
   or one of `unreachable`, `signature`, `checksum`, `platform`, `trial`,
-  `failed`. `last` is the outcome of the last installation; `ok: false` means
+  `failed`. `checked_at` is the last check that worked. `last` is the outcome of the last installation; `ok: false` means
   the old version came back.
 
 ### `POST /api/v1/update/check`
