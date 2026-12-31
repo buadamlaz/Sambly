@@ -1,0 +1,18 @@
+{
+  "note": "These are the files Samba currently holds open, read from smbstatus. Force-closing one closes the client's whole connection to that share, because Samba cannot release a single file, and the client application may report a write error. Only do this to clear a stale lock.",
+  "table_title": "Open files",
+  "summary": "{count} files · {exclusive} exclusive locks · {users} users",
+  "col_path": "Path",
+  "col_user": "User",
+  "col_share": "Share",
+  "col_mode": "Mode",
+  "col_lock": "Lock",
+  "col_openfor": "Open for",
+  "close_action": "Force-close",
+  "confirm_close_title": "Force-close \"{name}\"?",
+  "confirm_close_body": "Samba can't close just this one file. This closes the client's whole connection to the \"{share}\" share, including any other files it has open there.",
+  "confirm_close_impact": "The client's application will very likely report a write or connection error.",
+  "close_ok_title": "Connection closed",
+  "empty_title": "No open files",
+  "empty_sub": "Nothing is currently locked on any share."
+}

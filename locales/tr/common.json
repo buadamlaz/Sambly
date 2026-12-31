@@ -1,0 +1,21 @@
+{
+  "error_title": "Bir şeyler ters gitti",
+  "warning_title": "Kaydedildi, ama dikkat",
+  "network_error": "Sunucuya ulaşılamıyor. Sambly çalışıyor mu kontrol edip tekrar deneyin.",
+  "state_running": "çalışıyor",
+  "state_stopped": "durdu",
+  "state_error": "hata",
+  "state_not_installed": "kurulu değil",
+  "unit_day": "g",
+  "unit_hour": "sa",
+  "unit_minute": "dk",
+  "percent": "%{n}",
+  "unit_second": "sn",
+  "loading": "Yükleniyor…",
+  "load_failed_title": "Yüklenemedi",
+  "load_failed_body": "Sunucu bağlantısını kontrol edip tekrar deneyin.",
+  "retry": "Tekrar dene",
+  "close": "Kapat",
+  "remove": "{name} öğesini kaldır",
+  "state_off": "kapalı"
+}

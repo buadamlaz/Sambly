@@ -1,0 +1,19 @@
+{
+  "group_overview": "Genel Bakış",
+  "group_files_samba": "Dosyalar ve Samba",
+  "group_configuration": "Yapılandırma",
+  "group_system": "Sistem",
+  "group_account": "Hesap",
+  "dashboard": "Gösterge Paneli",
+  "shares": "Paylaşımlar",
+  "sessions": "Oturumlar",
+  "openfiles": "Açık Dosyalar",
+  "users": "Kullanıcılar ve Gruplar",
+  "files": "Dosya Tarayıcı",
+  "smbconf": "smb.conf",
+  "settings": "Ayarlar",
+  "logs": "Günlükler",
+  "monitoring": "İzleme",
+  "audit": "Denetim Günlüğü",
+  "profile": "Profil"
+}

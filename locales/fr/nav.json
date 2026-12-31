@@ -1,0 +1,19 @@
+{
+  "group_overview": "Vue d'ensemble",
+  "group_files_samba": "Fichiers et Samba",
+  "group_configuration": "Configuration",
+  "group_system": "Système",
+  "group_account": "Compte",
+  "dashboard": "Tableau de bord",
+  "shares": "Partages",
+  "sessions": "Sessions",
+  "openfiles": "Fichiers ouverts",
+  "users": "Utilisateurs et groupes",
+  "files": "Explorateur de fichiers",
+  "smbconf": "smb.conf",
+  "settings": "Paramètres",
+  "logs": "Journaux",
+  "monitoring": "Surveillance",
+  "audit": "Journal d'audit",
+  "profile": "Profil"
+}

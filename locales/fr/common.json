@@ -1,0 +1,21 @@
+{
+  "error_title": "Une erreur s'est produite",
+  "warning_title": "Enregistré, avec un avertissement",
+  "network_error": "Le serveur est injoignable. Vérifiez que Sambly est en cours d'exécution, puis réessayez.",
+  "state_running": "actif",
+  "state_stopped": "arrêté",
+  "state_error": "erreur",
+  "state_not_installed": "non installé",
+  "unit_day": "j",
+  "unit_hour": "h",
+  "unit_minute": "min",
+  "percent": "{n} %",
+  "unit_second": "s",
+  "loading": "Chargement…",
+  "load_failed_title": "Chargement impossible",
+  "load_failed_body": "Vérifiez la connexion au serveur, puis réessayez.",
+  "retry": "Réessayer",
+  "close": "Fermer",
+  "remove": "Retirer {name}",
+  "state_off": "désactivé"
+}

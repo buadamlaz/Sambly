@@ -1,0 +1,21 @@
+{
+  "error_title": "出错了",
+  "warning_title": "已保存，但有警告",
+  "network_error": "无法连接到服务器。请检查 Sambly 是否正在运行，然后重试。",
+  "state_running": "正在运行",
+  "state_stopped": "已停止",
+  "state_error": "错误",
+  "state_not_installed": "未安装",
+  "unit_day": "天",
+  "unit_hour": "小时",
+  "unit_minute": "分",
+  "percent": "{n}%",
+  "unit_second": "秒",
+  "loading": "正在加载…",
+  "load_failed_title": "无法加载",
+  "load_failed_body": "请检查与服务器的连接，然后重试。",
+  "retry": "重试",
+  "close": "关闭",
+  "remove": "移除 {name}",
+  "state_off": "已关闭"
+}

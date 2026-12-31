@@ -1,0 +1,19 @@
+{
+  "group_overview": "概览",
+  "group_files_samba": "文件与 Samba",
+  "group_configuration": "配置",
+  "group_system": "系统",
+  "group_account": "账户",
+  "dashboard": "仪表板",
+  "shares": "共享",
+  "sessions": "会话",
+  "openfiles": "打开的文件",
+  "users": "用户与组",
+  "files": "文件浏览器",
+  "smbconf": "smb.conf",
+  "settings": "设置",
+  "logs": "日志",
+  "monitoring": "监控",
+  "audit": "审计日志",
+  "profile": "个人资料"
+}

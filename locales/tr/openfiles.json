@@ -1,0 +1,18 @@
+{
+  "note": "Bunlar Samba'nın şu anda açık tuttuğu dosyalar; smbstatus'tan okunur. Birini zorla kapatmak istemcinin o paylaşımla olan bütün bağlantısını kapatır, çünkü Samba tek bir dosyayı bırakamaz; istemci uygulaması yazma hatası verebilir. Bunu yalnızca takılı kalmış bir kilidi temizlemek için yapın.",
+  "table_title": "Açık dosyalar",
+  "summary": "{count} dosya · {exclusive} özel kilit · {users} kullanıcı",
+  "col_path": "Yol",
+  "col_user": "Kullanıcı",
+  "col_share": "Paylaşım",
+  "col_mode": "Mod",
+  "col_lock": "Kilit",
+  "col_openfor": "Açık kalma süresi",
+  "close_action": "Zorla kapat",
+  "confirm_close_title": "\"{name}\" zorla kapatılsın mı?",
+  "confirm_close_body": "Samba yalnızca bu dosyayı kapatamaz. Bu işlem istemcinin \"{share}\" paylaşımıyla olan bütün bağlantısını, orada açık diğer dosyalarla birlikte kapatır.",
+  "confirm_close_impact": "İstemcinin uygulaması büyük olasılıkla bir yazma veya bağlantı hatası bildirecektir.",
+  "close_ok_title": "Bağlantı kapatıldı",
+  "empty_title": "Açık dosya yok",
+  "empty_sub": "Şu anda hiçbir paylaşımda kilitli bir şey yok."
+}

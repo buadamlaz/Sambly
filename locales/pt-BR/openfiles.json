@@ -1,0 +1,18 @@
+{
+  "note": "Estes são os arquivos que o Samba mantém abertos no momento, lidos do smbstatus. Forçar o fechamento de um deles encerra toda a conexão do cliente com esse compartilhamento, porque o Samba não consegue liberar um único arquivo, e o aplicativo cliente pode relatar um erro de gravação. Faça isso apenas para eliminar um bloqueio obsoleto.",
+  "table_title": "Arquivos abertos",
+  "summary": "Arquivos: {count} · bloqueios exclusivos: {exclusive} · usuários: {users}",
+  "col_path": "Caminho",
+  "col_user": "Usuário",
+  "col_share": "Compartilhamento",
+  "col_mode": "Modo",
+  "col_lock": "Bloqueio",
+  "col_openfor": "Aberto há",
+  "close_action": "Forçar fechamento",
+  "confirm_close_title": "Forçar o fechamento de \"{name}\"?",
+  "confirm_close_body": "O Samba não consegue fechar apenas este arquivo. Isto encerra toda a conexão do cliente com o compartilhamento \"{share}\", incluindo quaisquer outros arquivos que ele tenha abertos ali.",
+  "confirm_close_impact": "O aplicativo do cliente muito provavelmente relatará um erro de gravação ou de conexão.",
+  "close_ok_title": "Conexão encerrada",
+  "empty_title": "Nenhum arquivo aberto",
+  "empty_sub": "Nada está bloqueado em nenhum compartilhamento no momento."
+}

@@ -1,0 +1,28 @@
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+/data/
+.env
+.env.*
+*.local.yaml
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Vue/Vite frontend source lives in frontend/; its build output goes
+# straight to web/ (see frontend/vite.config.js), which IS committed --
+# a server only ever needs `go build`, never `npm run build`. Only
+# the toolchain/cache directories below are excluded.
+frontend/node_modules/
+frontend/.vite/
+frontend/dist/
+
+# Your own configuration (see configs/sambly.example.yaml)
+/configs/sambly.yaml

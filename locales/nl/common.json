@@ -1,0 +1,21 @@
+{
+  "error_title": "Er is iets misgegaan",
+  "warning_title": "Opgeslagen, met een waarschuwing",
+  "network_error": "De server is niet bereikbaar. Controleer of Sambly draait en probeer het opnieuw.",
+  "state_running": "actief",
+  "state_stopped": "gestopt",
+  "state_error": "fout",
+  "state_not_installed": "niet geïnstalleerd",
+  "unit_day": "d",
+  "unit_hour": "u",
+  "unit_minute": "m",
+  "percent": "{n}%",
+  "unit_second": "s",
+  "loading": "Laden…",
+  "load_failed_title": "Laden mislukt",
+  "load_failed_body": "Controleer de verbinding met de server en probeer het opnieuw.",
+  "retry": "Opnieuw proberen",
+  "close": "Sluiten",
+  "remove": "{name} verwijderen",
+  "state_off": "uit"
+}

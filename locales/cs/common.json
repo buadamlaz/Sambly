@@ -1,0 +1,21 @@
+{
+  "error_title": "Něco se pokazilo",
+  "warning_title": "Uloženo s upozorněním",
+  "network_error": "Server není dostupný. Zkontrolujte, zda Sambly běží, a zkuste to znovu.",
+  "state_running": "běží",
+  "state_stopped": "zastaveno",
+  "state_error": "chyba",
+  "state_not_installed": "není nainstalováno",
+  "unit_day": "d",
+  "unit_hour": "h",
+  "unit_minute": "m",
+  "percent": "{n}%",
+  "unit_second": "s",
+  "loading": "Načítání…",
+  "load_failed_title": "Nepodařilo se načíst",
+  "load_failed_body": "Zkontrolujte připojení k serveru a zkuste to znovu.",
+  "retry": "Zkusit znovu",
+  "close": "Zavřít",
+  "remove": "Odebrat {name}",
+  "state_off": "vypnuto"
+}

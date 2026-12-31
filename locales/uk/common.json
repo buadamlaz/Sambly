@@ -1,0 +1,21 @@
+{
+  "error_title": "Сталася помилка",
+  "warning_title": "Збережено з попередженням",
+  "network_error": "Сервер недоступний. Перевірте, чи працює Sambly, і повторіть спробу.",
+  "state_running": "працює",
+  "state_stopped": "зупинено",
+  "state_error": "помилка",
+  "state_not_installed": "не встановлено",
+  "unit_day": "д",
+  "unit_hour": "год",
+  "unit_minute": "хв",
+  "percent": "{n}%",
+  "unit_second": "с",
+  "loading": "Завантаження…",
+  "load_failed_title": "Не вдалося завантажити",
+  "load_failed_body": "Перевірте з’єднання із сервером і повторіть спробу.",
+  "retry": "Повторити",
+  "close": "Закрити",
+  "remove": "Вилучити {name}",
+  "state_off": "вимкнено"
+}

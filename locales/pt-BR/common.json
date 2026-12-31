@@ -1,0 +1,21 @@
+{
+  "error_title": "Algo deu errado",
+  "warning_title": "Salvo, com um aviso",
+  "network_error": "Não foi possível acessar o servidor. Verifique se o Sambly está em execução e tente novamente.",
+  "state_running": "em execução",
+  "state_stopped": "parado",
+  "state_error": "erro",
+  "state_not_installed": "não instalado",
+  "unit_day": "d",
+  "unit_hour": "h",
+  "unit_minute": "min",
+  "percent": "{n}%",
+  "unit_second": "s",
+  "loading": "Carregando…",
+  "load_failed_title": "Não foi possível carregar",
+  "load_failed_body": "Verifique a conexão com o servidor e tente novamente.",
+  "retry": "Tentar novamente",
+  "close": "Fechar",
+  "remove": "Remover {name}",
+  "state_off": "desativado"
+}

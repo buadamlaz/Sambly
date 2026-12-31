@@ -1,0 +1,18 @@
+{
+  "note": "To pliki, które Samba ma obecnie otwarte, odczytane ze smbstatus. Wymuszenie zamknięcia pliku zamyka całe połączenie klienta z tym udziałem, ponieważ Samba nie może zwolnić pojedynczego pliku, a aplikacja klienta może zgłosić błąd zapisu. Rób to tylko w celu usunięcia nieaktualnej blokady.",
+  "table_title": "Otwarte pliki",
+  "summary": "pliki: {count} · blokady wyłączne: {exclusive} · użytkownicy: {users}",
+  "col_path": "Ścieżka",
+  "col_user": "Użytkownik",
+  "col_share": "Udział",
+  "col_mode": "Tryb",
+  "col_lock": "Blokada",
+  "col_openfor": "Otwarty od",
+  "close_action": "Wymuś zamknięcie",
+  "confirm_close_title": "Wymusić zamknięcie „{name}”?",
+  "confirm_close_body": "Samba nie może zamknąć tylko tego jednego pliku. Zostanie zamknięte całe połączenie klienta z udziałem „{share}”, wraz ze wszystkimi innymi plikami, które ma w nim otwarte.",
+  "confirm_close_impact": "Aplikacja klienta najprawdopodobniej zgłosi błąd zapisu lub połączenia.",
+  "close_ok_title": "Zamknięto połączenie",
+  "empty_title": "Brak otwartych plików",
+  "empty_sub": "W żadnym udziale nic nie jest teraz zablokowane."
+}

@@ -1,0 +1,24 @@
+{
+  "name": "sambly-frontend",
+  "private": true,
+  "license": "SEE LICENSE IN ../LICENSE",
+  "author": "buadamlaz (https://github.com/buadamlaz)",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
+    "codemirror": "^5.65.21",
+    "vue": "^3.5.42",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.8",
+    "vite": "^8.3.0"
+  }
+}

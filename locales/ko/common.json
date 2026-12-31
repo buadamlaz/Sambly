@@ -1,0 +1,21 @@
+{
+  "error_title": "문제가 발생했습니다",
+  "warning_title": "저장됨(경고 있음)",
+  "network_error": "서버에 연결할 수 없습니다. Sambly가 실행 중인지 확인하고 다시 시도하십시오.",
+  "state_running": "실행 중",
+  "state_stopped": "중지됨",
+  "state_error": "오류",
+  "state_not_installed": "설치되지 않음",
+  "unit_day": "일",
+  "unit_hour": "시간",
+  "unit_minute": "분",
+  "percent": "{n}%",
+  "unit_second": "초",
+  "loading": "로드 중…",
+  "load_failed_title": "로드할 수 없음",
+  "load_failed_body": "서버 연결을 확인하고 다시 시도하십시오.",
+  "retry": "다시 시도",
+  "close": "닫기",
+  "remove": "{name} 제거",
+  "state_off": "꺼짐"
+}

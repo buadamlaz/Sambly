@@ -1,0 +1,18 @@
+{
+  "note": "Voici les fichiers que Samba tient actuellement ouverts, d'après smbstatus. Forcer la fermeture d'un fichier ferme toute la connexion du client à ce partage, car Samba ne peut pas libérer un seul fichier, et l'application cliente peut signaler une erreur d'écriture. Ne le faites que pour lever un verrou obsolète.",
+  "table_title": "Fichiers ouverts",
+  "summary": "{count} fichiers · verrous exclusifs : {exclusive} · utilisateurs : {users}",
+  "col_path": "Chemin",
+  "col_user": "Utilisateur",
+  "col_share": "Partage",
+  "col_mode": "Mode",
+  "col_lock": "Verrou",
+  "col_openfor": "Ouvert depuis",
+  "close_action": "Forcer la fermeture",
+  "confirm_close_title": "Forcer la fermeture de « {name} » ?",
+  "confirm_close_body": "Samba ne peut pas fermer uniquement ce fichier. Toute la connexion du client au partage « {share} » sera fermée, y compris les autres fichiers qu'il y a ouverts.",
+  "confirm_close_impact": "L'application du client signalera très probablement une erreur d'écriture ou de connexion.",
+  "close_ok_title": "Connexion fermée",
+  "empty_title": "Aucun fichier ouvert",
+  "empty_sub": "Rien n'est actuellement verrouillé sur aucun partage."
+}

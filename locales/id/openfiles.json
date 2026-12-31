@@ -1,0 +1,18 @@
+{
+  "note": "Ini adalah file yang sedang dibuka oleh Samba, dibaca dari smbstatus. Menutup paksa salah satunya akan menutup seluruh koneksi klien ke folder bersama tersebut, karena Samba tidak dapat melepas satu file saja, dan aplikasi klien mungkin melaporkan kesalahan penulisan. Lakukan ini hanya untuk menghapus kunci yang tertinggal.",
+  "table_title": "File terbuka",
+  "summary": "{count} file · {exclusive} kunci eksklusif · {users} pengguna",
+  "col_path": "Jalur",
+  "col_user": "Pengguna",
+  "col_share": "Folder bersama",
+  "col_mode": "Mode",
+  "col_lock": "Kunci",
+  "col_openfor": "Lama terbuka",
+  "close_action": "Tutup paksa",
+  "confirm_close_title": "Tutup paksa \"{name}\"?",
+  "confirm_close_body": "Samba tidak dapat menutup satu file ini saja. Tindakan ini menutup seluruh koneksi klien ke folder bersama \"{share}\", termasuk file lain yang dibukanya di sana.",
+  "confirm_close_impact": "Aplikasi klien kemungkinan besar akan melaporkan kesalahan penulisan atau koneksi.",
+  "close_ok_title": "Koneksi ditutup",
+  "empty_title": "Tidak ada file terbuka",
+  "empty_sub": "Saat ini tidak ada yang terkunci di folder bersama mana pun."
+}

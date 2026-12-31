@@ -1,0 +1,21 @@
+{
+  "error_title": "Что-то пошло не так",
+  "warning_title": "Сохранено с предупреждением",
+  "network_error": "Сервер недоступен. Убедитесь, что Sambly работает, и повторите попытку.",
+  "state_running": "работает",
+  "state_stopped": "остановлена",
+  "state_error": "ошибка",
+  "state_not_installed": "не установлена",
+  "unit_day": "д",
+  "unit_hour": "ч",
+  "unit_minute": "м",
+  "percent": "{n}%",
+  "unit_second": "с",
+  "loading": "Загрузка…",
+  "load_failed_title": "Не удалось загрузить",
+  "load_failed_body": "Проверьте соединение с сервером и повторите попытку.",
+  "retry": "Повторить",
+  "close": "Закрыть",
+  "remove": "Удалить {name}",
+  "state_off": "выключена"
+}

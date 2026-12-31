@@ -1,0 +1,19 @@
+{
+  "group_overview": "개요",
+  "group_files_samba": "파일 및 Samba",
+  "group_configuration": "구성",
+  "group_system": "시스템",
+  "group_account": "계정",
+  "dashboard": "대시보드",
+  "shares": "공유",
+  "sessions": "세션",
+  "openfiles": "열린 파일",
+  "users": "사용자 및 그룹",
+  "files": "파일 브라우저",
+  "smbconf": "smb.conf",
+  "settings": "설정",
+  "logs": "로그",
+  "monitoring": "모니터링",
+  "audit": "감사 로그",
+  "profile": "프로필"
+}

@@ -1,0 +1,19 @@
+{
+  "group_overview": "Ringkasan",
+  "group_files_samba": "File & Samba",
+  "group_configuration": "Konfigurasi",
+  "group_system": "Sistem",
+  "group_account": "Akun",
+  "dashboard": "Dasbor",
+  "shares": "Folder bersama",
+  "sessions": "Sesi",
+  "openfiles": "File terbuka",
+  "users": "Pengguna & grup",
+  "files": "Penjelajah file",
+  "smbconf": "smb.conf",
+  "settings": "Pengaturan",
+  "logs": "Log",
+  "monitoring": "Pemantauan",
+  "audit": "Log audit",
+  "profile": "Profil"
+}

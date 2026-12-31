@@ -1,0 +1,21 @@
+{
+  "error_title": "Something went wrong",
+  "warning_title": "Saved, with a warning",
+  "network_error": "The server can't be reached. Check that Sambly is running and try again.",
+  "state_running": "running",
+  "state_stopped": "stopped",
+  "state_error": "error",
+  "state_not_installed": "not installed",
+  "unit_day": "d",
+  "unit_hour": "h",
+  "unit_minute": "m",
+  "percent": "{n}%",
+  "unit_second": "s",
+  "loading": "Loading…",
+  "load_failed_title": "Could not load",
+  "load_failed_body": "Check the connection to the server and try again.",
+  "retry": "Try again",
+  "close": "Close",
+  "remove": "Remove {name}",
+  "state_off": "off"
+}

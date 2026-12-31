@@ -1,0 +1,18 @@
+{
+  "note": "Estos son los archivos que Samba mantiene abiertos ahora, según smbstatus. Forzar el cierre de uno cierra toda la conexión del cliente a ese recurso compartido, porque Samba no puede liberar un solo archivo, y la aplicación del cliente puede mostrar un error de escritura. Hazlo solo para eliminar un bloqueo obsoleto.",
+  "table_title": "Archivos abiertos",
+  "summary": "Archivos: {count} · bloqueos exclusivos: {exclusive} · usuarios: {users}",
+  "col_path": "Ruta",
+  "col_user": "Usuario",
+  "col_share": "Recurso",
+  "col_mode": "Modo",
+  "col_lock": "Bloqueo",
+  "col_openfor": "Abierto durante",
+  "close_action": "Forzar cierre",
+  "confirm_close_title": "¿Forzar el cierre de «{name}»?",
+  "confirm_close_body": "Samba no puede cerrar solo este archivo. Se cerrará toda la conexión del cliente al recurso compartido «{share}», incluidos los demás archivos que tenga abiertos ahí.",
+  "confirm_close_impact": "Es muy probable que la aplicación del cliente muestre un error de escritura o de conexión.",
+  "close_ok_title": "Conexión cerrada",
+  "empty_title": "No hay archivos abiertos",
+  "empty_sub": "Ahora mismo no hay nada bloqueado en ningún recurso compartido."
+}

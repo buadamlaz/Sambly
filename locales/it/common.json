@@ -1,0 +1,21 @@
+{
+  "error_title": "Qualcosa è andato storto",
+  "warning_title": "Salvato, con un avviso",
+  "network_error": "Impossibile raggiungere il server. Controlla che Sambly sia in esecuzione e riprova.",
+  "state_running": "in esecuzione",
+  "state_stopped": "arrestato",
+  "state_error": "errore",
+  "state_not_installed": "non installato",
+  "unit_day": "g",
+  "unit_hour": "h",
+  "unit_minute": "m",
+  "percent": "{n}%",
+  "unit_second": "s",
+  "loading": "Caricamento…",
+  "load_failed_title": "Impossibile caricare",
+  "load_failed_body": "Controlla la connessione al server e riprova.",
+  "retry": "Riprova",
+  "close": "Chiudi",
+  "remove": "Rimuovi {name}",
+  "state_off": "disattivato"
+}

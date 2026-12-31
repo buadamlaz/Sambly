@@ -1,0 +1,18 @@
+{
+  "note": "以下是 Samba 当前打开的文件，数据读取自 smbstatus。强制关闭某个文件会关闭该客户端与相应共享的整个连接，因为 Samba 无法单独释放一个文件，客户端应用程序可能会报告写入错误。请仅在需要清除失效的锁时执行此操作。",
+  "table_title": "打开的文件",
+  "summary": "{count} 个文件 · {exclusive} 个独占锁 · {users} 个用户",
+  "col_path": "路径",
+  "col_user": "用户",
+  "col_share": "共享",
+  "col_mode": "模式",
+  "col_lock": "锁",
+  "col_openfor": "打开时长",
+  "close_action": "强制关闭",
+  "confirm_close_title": "要强制关闭“{name}”吗？",
+  "confirm_close_body": "Samba 无法只关闭这一个文件。此操作会关闭该客户端与共享“{share}”的整个连接，包括它在该共享中打开的所有其他文件。",
+  "confirm_close_impact": "客户端的应用程序很可能会报告写入或连接错误。",
+  "close_ok_title": "连接已关闭",
+  "empty_title": "没有打开的文件",
+  "empty_sub": "目前所有共享上都没有被锁定的内容。"
+}

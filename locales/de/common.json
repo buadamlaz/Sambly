@@ -1,0 +1,21 @@
+{
+  "error_title": "Etwas ist schiefgegangen",
+  "warning_title": "Gespeichert, mit einer Warnung",
+  "network_error": "Der Server ist nicht erreichbar. Prüfe, ob Sambly läuft, und versuche es erneut.",
+  "state_running": "läuft",
+  "state_stopped": "gestoppt",
+  "state_error": "Fehler",
+  "state_not_installed": "nicht installiert",
+  "unit_day": "T",
+  "unit_hour": "h",
+  "unit_minute": "min",
+  "percent": "{n}%",
+  "unit_second": "s",
+  "loading": "Wird geladen…",
+  "load_failed_title": "Laden fehlgeschlagen",
+  "load_failed_body": "Prüfe die Verbindung zum Server und versuche es erneut.",
+  "retry": "Erneut versuchen",
+  "close": "Schließen",
+  "remove": "{name} entfernen",
+  "state_off": "aus"
+}

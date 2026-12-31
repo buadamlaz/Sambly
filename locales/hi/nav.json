@@ -1,0 +1,19 @@
+{
+  "group_overview": "ओवरव्यू",
+  "group_files_samba": "फ़ाइलें और Samba",
+  "group_configuration": "कॉन्फ़िगरेशन",
+  "group_system": "सिस्टम",
+  "group_account": "खाता",
+  "dashboard": "डैशबोर्ड",
+  "shares": "शेयर",
+  "sessions": "सत्र",
+  "openfiles": "खुली फ़ाइलें",
+  "users": "उपयोगकर्ता और समूह",
+  "files": "फ़ाइल ब्राउज़र",
+  "smbconf": "smb.conf",
+  "settings": "सेटिंग",
+  "logs": "लॉग",
+  "monitoring": "मॉनिटरिंग",
+  "audit": "ऑडिट लॉग",
+  "profile": "प्रोफ़ाइल"
+}

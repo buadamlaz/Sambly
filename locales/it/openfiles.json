@@ -1,0 +1,18 @@
+{
+  "note": "Questi sono i file che Samba tiene aperti in questo momento, letti da smbstatus. La chiusura forzata di un file chiude l'intera connessione del client a quella condivisione, perché Samba non può rilasciare un singolo file, e l'applicazione del client può segnalare un errore di scrittura. Usala solo per eliminare un blocco rimasto appeso.",
+  "table_title": "File aperti",
+  "summary": "{count} file · {exclusive} blocchi esclusivi · {users} utenti",
+  "col_path": "Percorso",
+  "col_user": "Utente",
+  "col_share": "Condivisione",
+  "col_mode": "Modalità",
+  "col_lock": "Blocco",
+  "col_openfor": "Durata",
+  "close_action": "Forza chiusura",
+  "confirm_close_title": "Forzare la chiusura di \"{name}\"?",
+  "confirm_close_body": "Samba non può chiudere solo questo file. Verrà chiusa l'intera connessione del client alla condivisione \"{share}\", compresi gli altri file che vi tiene aperti.",
+  "confirm_close_impact": "Molto probabilmente l'applicazione del client segnalerà un errore di scrittura o di connessione.",
+  "close_ok_title": "Connessione chiusa",
+  "empty_title": "Nessun file aperto",
+  "empty_sub": "Al momento non ci sono blocchi su nessuna condivisione."
+}

@@ -1,0 +1,21 @@
+{
+  "error_title": "Terjadi kesalahan",
+  "warning_title": "Tersimpan, dengan peringatan",
+  "network_error": "Server tidak dapat dijangkau. Pastikan Sambly sedang berjalan, lalu coba lagi.",
+  "state_running": "berjalan",
+  "state_stopped": "berhenti",
+  "state_error": "bermasalah",
+  "state_not_installed": "tidak terpasang",
+  "unit_day": "hr",
+  "unit_hour": "j",
+  "unit_minute": "mnt",
+  "percent": "{n}%",
+  "unit_second": "dtk",
+  "loading": "Memuat…",
+  "load_failed_title": "Tidak dapat memuat",
+  "load_failed_body": "Periksa koneksi ke server, lalu coba lagi.",
+  "retry": "Coba lagi",
+  "close": "Tutup",
+  "remove": "Hapus {name}",
+  "state_off": "nonaktif"
+}

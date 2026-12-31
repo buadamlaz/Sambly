@@ -1,0 +1,43 @@
+# Sambly configuration.
+#
+# Copy this file to sambly.yaml (or point --config at your own path) and
+# adjust it for your host. There are no secrets in it: sessions are random
+# server-side tokens and the administrator's password lives in the database.
+
+server:
+  # Bind address. Defaults to localhost-only; only widen this deliberately.
+  listen: "127.0.0.1:7262"
+  # Only set these if Sambly sits behind a reverse proxy you control, and
+  # only to that proxy's address(es). See docs/SECURITY.md.
+  trusted_proxies: []
+
+database:
+  path: "./data/sambly.db"
+
+# Sambly edits the smb.conf that smbd uses, wherever it is. Only set this to
+# point it at a different one.
+# samba:
+#   config_path: "/srv/samba/smb.conf"
+
+filesystem:
+  # The file browser and share wizard may never resolve a path outside
+  # these roots (config.Filesystem.AllowedDirs, samba.PathAllowed).
+  # ["/"] opens the whole disk, system files included, with root's rights.
+  # Your own risk: never make Sambly's port reachable from the internet then.
+  allowed_dirs:
+    - "/home"
+    - "/mnt"
+  # Per-file upload cap, in megabytes.
+  max_upload_mb: 2048
+
+security:
+  session_idle_timeout: "30m"
+  session_absolute_timeout: "12h"
+  login_max_attempts: 5
+  login_lockout_window: "15m"
+  # Set true once Sambly is served over HTTPS (directly or via a
+  # TLS-terminating reverse proxy) so session/CSRF cookies get Secure.
+  cookie_secure: false
+
+i18n:
+  default_locale: "en"

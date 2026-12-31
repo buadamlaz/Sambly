@@ -1,0 +1,19 @@
+{
+  "group_overview": "概要",
+  "group_files_samba": "ファイルと Samba",
+  "group_configuration": "構成",
+  "group_system": "システム",
+  "group_account": "アカウント",
+  "dashboard": "ダッシュボード",
+  "shares": "共有",
+  "sessions": "セッション",
+  "openfiles": "開いているファイル",
+  "users": "ユーザーとグループ",
+  "files": "ファイルブラウザー",
+  "smbconf": "smb.conf",
+  "settings": "設定",
+  "logs": "ログ",
+  "monitoring": "モニタリング",
+  "audit": "監査ログ",
+  "profile": "プロファイル"
+}

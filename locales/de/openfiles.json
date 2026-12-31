@@ -1,0 +1,18 @@
+{
+  "note": "Diese Dateien hält Samba laut smbstatus gerade geöffnet. Wird das Schließen einer Datei erzwungen, endet die gesamte Verbindung des Clients zu dieser Freigabe, weil Samba keine einzelne Datei freigeben kann; das Programm auf dem Client meldet dann eventuell einen Schreibfehler. Nur verwenden, um eine verwaiste Sperre zu lösen.",
+  "table_title": "Geöffnete Dateien",
+  "summary": "{count} Dateien · {exclusive} exklusive Sperren · {users} Benutzer",
+  "col_path": "Pfad",
+  "col_user": "Benutzer",
+  "col_share": "Freigabe",
+  "col_mode": "Modus",
+  "col_lock": "Sperre",
+  "col_openfor": "Offen seit",
+  "close_action": "Schließen erzwingen",
+  "confirm_close_title": "Schließen von „{name}“ erzwingen?",
+  "confirm_close_body": "Samba kann nicht nur diese eine Datei schließen. Die gesamte Verbindung des Clients zur Freigabe „{share}“ wird geschlossen, einschließlich aller anderen Dateien, die er dort geöffnet hat.",
+  "confirm_close_impact": "Das Programm auf dem Client meldet sehr wahrscheinlich einen Schreib- oder Verbindungsfehler.",
+  "close_ok_title": "Verbindung geschlossen",
+  "empty_title": "Keine geöffneten Dateien",
+  "empty_sub": "Zurzeit ist auf keiner Freigabe etwas gesperrt."
+}

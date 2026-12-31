@@ -1,0 +1,93 @@
+/* Design tokens. Light is the default theme; :root[data-theme="dark"] remaps
+   the same token names rather than introducing new ones. */
+:root{
+  --ui:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  /* A classic system-monospace stack, deliberately without JetBrains
+     Mono -- used only by the two CodeMirror surfaces (smb.conf editor,
+     file editor), never the app-wide --mono above (badges, dates,
+     sizes, ...). */
+  --mono-editor:SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono','Courier New',monospace;
+
+  --bg:#F4F6FB; --surface:#FFFFFF; --surface2:#F8FAFD; --surface3:#EEF2F9;
+  --border:#E4E9F2; --border2:#D6DEEC;
+  --text:#101425; --text2:#5B6478; --text3:#5E697F;
+
+  /* --brand is the logo's teal, exactly: icons, borders, bars. White on it
+     is only 2.4:1, so anything filled that carries text (buttons) uses the
+     darker --brand-fill with --on-brand, and small accent-colored text
+     uses --brand-text. */
+  --brand:#00BBAB; --brand-soft:#E0F7F5; --brand-text:#0A766D; --brand-fill:#008479; --on-brand:#FFFFFF;
+  /* The logo's own two colors, see branding/README.md. */
+
+  --ok:#16A34A; --ok-soft:#E6F7EC;
+  --warn:#F59E0B; --warn-soft:#FEF4E2;
+  --err:#EF4444; --err-soft:#FDECEC;
+  --info:#3B82F6; --info-soft:#E9F1FE;
+  /* The same hues for text on their -soft background, and as a button
+     background under white text: dark enough to read (4.5:1). */
+  --ok-text:#15703A; --warn-text:#8A5A00; --err-text:#C81E1E; --info-text:#1D4ED8; --ram-text:#6D28D9;
+  --err-fill:#DC2626; --warn-fill:#B45309;
+
+  /* Metric hues (charts + a few accent uses like group chips) --
+     one hue per metric, per DESIGN-SYSTEM.md. These were missing from
+     the pre-Vue vanilla build (web/css/tokens.css never defined them,
+     so var(--ram) etc. silently fell back to invalid/inherited color
+     wherever used) -- fixed here. */
+  --cpu:#FF8A3D; --ram:#8B5CF6; --net:#06B6D4; --stor:#10B981;
+
+  --shadow:0 1px 2px rgba(16,20,37,.04),0 8px 24px -12px rgba(16,20,37,.14);
+  --shadow-lg:0 24px 60px -24px rgba(16,20,37,.28);
+
+  --term:#0B0D14; --term-fg:#E7EAF3; --term-fg2:#AEB6C8;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0F1117; --surface:#161A24; --surface2:#1B2029; --surface3:#222835;
+  --border:#252B38; --border2:#313847;
+  --text:#EEF1F7; --text2:#9BA4B6; --text3:#8C95A8;
+
+  --brand:#00BBAB; --brand-soft:#0C2F2D; --brand-text:#00BBAB; --brand-fill:#008479; --on-brand:#FFFFFF;
+
+  --ok:#34D399; --ok-soft:#12281F;
+  --warn:#FBBF24; --warn-soft:#2C2313;
+  --err:#F87171; --err-soft:#2E1A1A;
+  --info:#60A5FA; --info-soft:#17233B;
+  --ok-text:#34D399; --warn-text:#FBBF24; --err-text:#F87171; --info-text:#60A5FA; --ram-text:var(--ram);
+
+  --cpu:#FF9C57; --ram:#A78BFA; --net:#22D3EE; --stor:#34D399;
+
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5);
+  --shadow-lg:0 24px 60px -24px rgba(0,0,0,.7);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]):not([data-theme="dark"]){
+    color-scheme:dark;
+    --bg:#0F1117; --surface:#161A24; --surface2:#1B2029; --surface3:#222835;
+    --border:#252B38; --border2:#313847;
+    --text:#EEF1F7; --text2:#9BA4B6; --text3:#8C95A8;
+    --brand:#00BBAB; --brand-soft:#0C2F2D; --brand-text:#00BBAB; --brand-fill:#008479; --on-brand:#FFFFFF;
+    --ok:#34D399; --ok-soft:#12281F;
+    --warn:#FBBF24; --warn-soft:#2C2313;
+    --err:#F87171; --err-soft:#2E1A1A;
+    --info:#60A5FA; --info-soft:#17233B;
+  --ok-text:#34D399; --warn-text:#FBBF24; --err-text:#F87171; --info-text:#60A5FA; --ram-text:var(--ram);
+    --cpu:#FF9C57; --ram:#A78BFA; --net:#22D3EE; --stor:#34D399;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5);
+    --shadow-lg:0 24px 60px -24px rgba(0,0,0,.7);
+  }
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--ui);-webkit-font-smoothing:antialiased;font-size:13px}
+input,button,select,textarea{font-family:inherit;color:inherit}
+input:focus,button:focus-visible,select:focus{outline:2px solid var(--brand);outline-offset:-1px}
+[hidden]{display:none!important}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:8px;border:3px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}

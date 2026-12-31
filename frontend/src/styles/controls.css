@@ -1,0 +1,240 @@
+/* One look for every control. There are two heights, 36px and, in card heads
+   and footers, 30px (the login and setup pages use a roomier 40px). A new
+   button, field, badge or note gets its look by joining a list here; its own
+   rule in shell.css only says where it goes. */
+
+/* ---------- Buttons ---------- */
+.btn-primary,
+.smbc-apply-btn,
+.fb-toolbtn-primary,
+.profile-pw-submit,
+.modal-confirm-btn,
+.btn-secondary,
+.smbc-tool-btn,
+.fb-toolbtn,
+.fb-uploadbtn,
+.fb-hiddenbtn,
+.logs-stream-btn,
+.ug-add-row button{height:36px;padding:0 14px;border-radius:9px;font-family:inherit;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;white-space:nowrap;cursor:pointer}
+.dash-outline-btn,
+.settings-action-btn,
+.auditlog-export-btn,
+.smbc-backup-btn,
+.smbc-revert-btn,
+.shr-footer-btn,
+.dash-warn-btn,
+.sessions-legacy-btn,
+.sessions-disconnectall-btn,
+.fb-shortcutsbtn{height:30px;padding:0 12px;border-radius:8px;font-family:inherit;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;white-space:nowrap;text-decoration:none;cursor:pointer}
+
+.btn-primary,
+.smbc-apply-btn,
+.fb-toolbtn-primary,
+.profile-pw-submit,
+.modal-confirm-btn,
+.shr-footer-btn.primary{border:0;background:var(--brand-fill);color:var(--on-brand);font-weight:800}
+
+.btn-secondary,
+.smbc-tool-btn,
+.fb-toolbtn,
+.fb-uploadbtn,
+.fb-hiddenbtn,
+.logs-stream-btn,
+.ug-add-row button,
+.dash-outline-btn,
+.settings-action-btn,
+.auditlog-export-btn,
+.smbc-backup-btn,
+.smbc-revert-btn,
+.shr-footer-btn,
+.dash-warn-btn,
+.sessions-legacy-btn,
+.sessions-disconnectall-btn,
+.fb-shortcutsbtn{border:1px solid var(--border2);background:var(--surface);color:var(--text2)}
+:is(.btn-secondary,
+.smbc-tool-btn,
+.fb-toolbtn,
+.fb-uploadbtn,
+.fb-hiddenbtn,
+.logs-stream-btn,
+.ug-add-row button,
+.dash-outline-btn,
+.settings-action-btn,
+.auditlog-export-btn,
+.smbc-backup-btn,
+.smbc-revert-btn,
+.shr-footer-btn,
+.dash-warn-btn,
+.sessions-legacy-btn,
+.sessions-disconnectall-btn,
+.fb-shortcutsbtn):hover:not(:disabled){border-color:var(--brand);color:var(--brand-text)}
+
+/* Outline buttons that warn or destroy. */
+.dash-warn-btn,.sessions-legacy-btn{border-color:var(--warn);color:var(--warn-text)}
+:is(.dash-warn-btn,.sessions-legacy-btn):hover:not(:disabled){border-color:var(--warn);background:var(--warn-soft);color:var(--warn-text)}
+.btn-danger,.settings-action-btn-danger,.sessions-disconnectall-btn{border-color:var(--err);color:var(--err-text)}
+:is(.btn-danger,.settings-action-btn-danger,.sessions-disconnectall-btn,.shr-footer-btn.danger):hover:not(:disabled){border-color:var(--err);background:var(--err-soft);color:var(--err-text)}
+.shr-footer-btn.primary:hover{color:var(--on-brand)}
+.logs-stream-btn-live{border-color:var(--ok);color:var(--ok-text)}
+
+:is(.btn-primary,
+.smbc-apply-btn,
+.fb-toolbtn-primary,
+.profile-pw-submit,
+.modal-confirm-btn,
+.btn-secondary,
+.smbc-tool-btn,
+.fb-toolbtn,
+.fb-uploadbtn,
+.fb-hiddenbtn,
+.logs-stream-btn,
+.ug-add-row button,
+.dash-outline-btn,
+.settings-action-btn,
+.auditlog-export-btn,
+.smbc-backup-btn,
+.smbc-revert-btn,
+.shr-footer-btn,
+.dash-warn-btn,
+.sessions-legacy-btn,
+.sessions-disconnectall-btn,
+.fb-shortcutsbtn):disabled{opacity:.55;cursor:default}
+
+/* Icon only. */
+.icon-btn,
+.wizard-close,
+.wizard-access-remove,
+.editor-modal-close,
+.sessions-disconnect-btn,
+.openfiles-close-btn,
+.fb-shortcuts-modal-close{width:28px;height:28px;flex:none;padding:0;border:1px solid var(--border2);border-radius:8px;background:var(--surface);color:var(--text3);cursor:pointer;display:flex;align-items:center;justify-content:center}
+:is(.icon-btn,
+.wizard-close,
+.wizard-access-remove,
+.editor-modal-close,
+.sessions-disconnect-btn,
+.openfiles-close-btn,
+.fb-shortcuts-modal-close):hover{border-color:var(--brand);color:var(--brand-text)}
+:is(.sessions-disconnect-btn,.openfiles-close-btn,.wizard-access-remove):hover{border-color:var(--err);background:var(--err-soft);color:var(--err-text)}
+
+/* ---------- Fields ---------- */
+.field input,.field select,
+.ug-search input,
+.auditlog-search input,
+.logs-search-input,
+.fb-filter input,
+.ug-suggest-wrap input,
+.settings-text-input,
+.settings-select{height:36px;padding:0 11px;border:1px solid var(--border2);border-radius:9px;background:var(--surface);color:var(--text);font-size:12.5px;font-weight:600}
+.ug-search input,
+.auditlog-search input,
+.logs-search-input,
+.fb-filter input,
+.ug-suggest-wrap input{width:100%}
+.ug-search input,.auditlog-search input,.logs-search-input,.fb-filter input{padding-left:31px}
+@media (min-width:1100px){.fb-filter input{padding-right:58px}}
+.password-wrap input{padding-right:74px}
+.password-toggle{top:4px}
+::placeholder{color:var(--text3);opacity:1}
+.login-card :is(.field input,.btn-primary),.setup-inner :is(.field input,.field select,.btn-primary){height:40px;font-size:13px}
+.login-card .btn-primary{width:100%}
+:is(.login-card,.setup-inner) .password-toggle{top:6px}
+
+/* ---------- Checkboxes ----------
+   Checked = filled with the accent colour, no tick inside. */
+input[type=checkbox],
+.wizard-matrix-btn{flex:none;margin:0;padding:0;border:1.5px solid var(--text3);background:var(--surface);cursor:pointer;transition:background-color .12s,border-color .12s}
+input[type=checkbox]{appearance:none;width:16px;height:16px;border-radius:5px}
+:is(input[type=checkbox],.wizard-matrix-btn):hover{border-color:var(--brand)}
+input[type=checkbox]:checked,
+.wizard-matrix-btn.on{background:var(--brand-fill);border-color:var(--brand-fill)}
+input[type=checkbox]:focus{outline:none}
+input[type=checkbox]:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+/* High-contrast mode drops background colours. */
+@media (forced-colors:active){
+  input[type=checkbox]{appearance:auto}
+  .wizard-matrix-btn.on{background:Highlight;forced-color-adjust:none}
+}
+
+/* ---------- Pick one of a few ---------- */
+.settings-viewpick,
+.logs-level-group,
+.auditlog-filters,
+.mon-range-group,
+.fb-viewtoggle,
+.wizard-access-role,
+.ug-toolbar .chip-group{display:flex;align-items:center;gap:3px;padding:3px;border-radius:9px;background:var(--surface3)}
+.settings-viewpick-btn,
+.logs-level-btn,
+.auditlog-filter-btn,
+.mon-range-btn,
+.fb-viewtoggle button,
+.ug-toolbar .chip-group button{height:30px;padding:0 11px;border:0;border-radius:7px;background:transparent;color:var(--text2);font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;cursor:pointer}
+.fb-viewtoggle button{width:32px;padding:0}
+/* Inside a list row it is one step smaller. */
+.wizard-access-role{flex:none}
+.wizard-access-role button{height:24px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:var(--text2);font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
+.wizard-access-role button.active{background:var(--surface);color:var(--brand-text);box-shadow:var(--shadow)}
+.settings-viewpick-btn.active,
+.logs-level-btn-active,
+.auditlog-filter-btn.active,
+.mon-range-btn-active,
+.ug-toolbar .chip-group button.active{background:var(--surface);color:var(--brand-text);box-shadow:var(--shadow)}
+
+/* ---------- Badges, name chips ---------- */
+.ug-badge,
+.dash-sess-net-badge,
+.auditlog-result-badge,
+.sessions-proto-badge,
+.sessions-net-badge,
+.openfiles-mode-badge,
+.openfiles-lock-badge,
+.editor-modal-badge,
+.smbc-unsaved-badge,
+.fb-badge-shared{font-size:10px;font-weight:800;letter-spacing:.03em;padding:3px 7px;border-radius:6px;white-space:nowrap}
+.ug-chip,
+.shr-principal,
+.shr-noaccess{font-size:11px;font-weight:700;padding:4px 8px;border-radius:7px}
+
+/* ---------- Notes ---------- */
+.form-error,
+.callout,
+.modal-form-note,
+.wizard-warning,
+.openfiles-note,
+.logs-note,
+.fb-note,
+.dash-warn,
+.sessions-legacy-banner{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px}
+.modal-impact{padding:11px 12px;border-radius:10px}
+
+/* ---------- Dialog titles, "nothing here" ---------- */
+.wizard-title,
+.modal-form-title,
+.modal-title,
+.drawer-title,
+.fb-shortcuts-modal-title{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.ug-empty,
+.shr-empty,
+.auditlog-empty,
+.sessions-empty,
+.openfiles-empty,
+.fb-empty,
+.ug-list-empty{padding:50px 20px;text-align:center}
+.ug-empty-title,
+.shr-empty-title,
+.auditlog-empty-title,
+.sessions-empty-title,
+.openfiles-empty-title,
+.fb-empty-title{font-size:13.5px;font-weight:800}
+.ug-empty-body,
+.shr-empty-body,
+.auditlog-empty-sub,
+.sessions-empty-sub,
+.openfiles-empty-sub,
+.fb-empty-body,
+.ug-list-empty{font-size:12px;font-weight:600;color:var(--text2);line-height:1.55;margin:5px 0 0}
+.load-state{padding:50px 20px;text-align:center}
+.load-state-title{font-size:13.5px;font-weight:800}
+.load-state-body{font-size:12px;font-weight:600;color:var(--text2);margin-top:5px}
+.load-state button{margin-top:14px}

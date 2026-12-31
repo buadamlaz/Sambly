@@ -1,0 +1,18 @@
+{
+  "note": "Dit zijn de bestanden die Samba nu geopend houdt, uitgelezen met smbstatus. Als je er een geforceerd sluit, wordt de hele verbinding van de client met die share verbroken, omdat Samba geen afzonderlijk bestand kan vrijgeven. De clienttoepassing kan dan een schrijffout melden. Doe dit alleen om een achtergebleven vergrendeling op te heffen.",
+  "table_title": "Geopende bestanden",
+  "summary": "{count} bestanden · {exclusive} exclusieve vergrendelingen · {users} gebruikers",
+  "col_path": "Pad",
+  "col_user": "Gebruiker",
+  "col_share": "Share",
+  "col_mode": "Modus",
+  "col_lock": "Vergrendeling",
+  "col_openfor": "Tijd open",
+  "close_action": "Geforceerd sluiten",
+  "confirm_close_title": "\"{name}\" geforceerd sluiten?",
+  "confirm_close_body": "Samba kan niet alleen dit bestand sluiten. Hiermee wordt de hele verbinding van de client met de share \"{share}\" verbroken, inclusief alle andere bestanden die daar geopend zijn.",
+  "confirm_close_impact": "De toepassing van de client zal zeer waarschijnlijk een schrijf- of verbindingsfout melden.",
+  "close_ok_title": "Verbinding verbroken",
+  "empty_title": "Geen geopende bestanden",
+  "empty_sub": "Er is nu op geen enkele share iets vergrendeld."
+}

@@ -1,0 +1,18 @@
+{
+  "note": "Toto jsou soubory, které má Samba právě otevřené, podle příkazu smbstatus. Vynucené zavření souboru ukončí celé připojení klienta k dané sdílené složce, protože Samba neumí uvolnit jednotlivý soubor, a aplikace klienta může ohlásit chybu zápisu. Použijte jen k odstranění uvízlého zámku.",
+  "table_title": "Otevřené soubory",
+  "summary": "Soubory: {count} · výhradní zámky: {exclusive} · uživatelé: {users}",
+  "col_path": "Cesta",
+  "col_user": "Uživatel",
+  "col_share": "Sdílená složka",
+  "col_mode": "Režim",
+  "col_lock": "Zámek",
+  "col_openfor": "Otevřeno",
+  "close_action": "Vynutit zavření",
+  "confirm_close_title": "Vynutit zavření „{name}“?",
+  "confirm_close_body": "Samba neumí zavřít jen tento jeden soubor. Ukončí se celé připojení klienta ke sdílené složce „{share}“, včetně všech dalších souborů, které v ní má otevřené.",
+  "confirm_close_impact": "Aplikace klienta velmi pravděpodobně ohlásí chybu zápisu nebo připojení.",
+  "close_ok_title": "Připojení ukončeno",
+  "empty_title": "Žádné otevřené soubory",
+  "empty_sub": "V žádné sdílené složce teď není nic uzamčeno."
+}

@@ -1,0 +1,19 @@
+{
+  "group_overview": "Přehled",
+  "group_files_samba": "Soubory a Samba",
+  "group_configuration": "Konfigurace",
+  "group_system": "Systém",
+  "group_account": "Účet",
+  "dashboard": "Nástěnka",
+  "shares": "Sdílené složky",
+  "sessions": "Relace",
+  "openfiles": "Otevřené soubory",
+  "users": "Uživatelé a skupiny",
+  "files": "Prohlížeč souborů",
+  "smbconf": "smb.conf",
+  "settings": "Nastavení",
+  "logs": "Protokoly",
+  "monitoring": "Monitorování",
+  "audit": "Protokol auditu",
+  "profile": "Profil"
+}

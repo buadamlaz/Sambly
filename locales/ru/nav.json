@@ -1,0 +1,19 @@
+{
+  "group_overview": "Обзор",
+  "group_files_samba": "Файлы и Samba",
+  "group_configuration": "Конфигурация",
+  "group_system": "Система",
+  "group_account": "Учётная запись",
+  "dashboard": "Главная",
+  "shares": "Общие папки",
+  "sessions": "Сеансы",
+  "openfiles": "Открытые файлы",
+  "users": "Пользователи и группы",
+  "files": "Файловый браузер",
+  "smbconf": "smb.conf",
+  "settings": "Настройки",
+  "logs": "Журналы",
+  "monitoring": "Мониторинг",
+  "audit": "Журнал аудита",
+  "profile": "Профиль"
+}

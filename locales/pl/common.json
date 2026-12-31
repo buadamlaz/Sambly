@@ -1,0 +1,21 @@
+{
+  "error_title": "Coś poszło nie tak",
+  "warning_title": "Zapisano z ostrzeżeniem",
+  "network_error": "Nie można połączyć się z serwerem. Sprawdź, czy Sambly działa, i spróbuj ponownie.",
+  "state_running": "działa",
+  "state_stopped": "zatrzymana",
+  "state_error": "błąd",
+  "state_not_installed": "niezainstalowana",
+  "unit_day": "d",
+  "unit_hour": "h",
+  "unit_minute": "min",
+  "percent": "{n}%",
+  "unit_second": "s",
+  "loading": "Wczytywanie…",
+  "load_failed_title": "Nie udało się wczytać",
+  "load_failed_body": "Sprawdź połączenie z serwerem i spróbuj ponownie.",
+  "retry": "Spróbuj ponownie",
+  "close": "Zamknij",
+  "remove": "Usuń {name}",
+  "state_off": "wyłączona"
+}

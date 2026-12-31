@@ -1,0 +1,21 @@
+{
+  "error_title": "問題が発生しました",
+  "warning_title": "保存しましたが、警告があります",
+  "network_error": "サーバーに接続できません。Sambly が動作していることを確認して、もう一度お試しください。",
+  "state_running": "実行中",
+  "state_stopped": "停止中",
+  "state_error": "エラー",
+  "state_not_installed": "未インストール",
+  "unit_day": "日",
+  "unit_hour": "時間",
+  "unit_minute": "分",
+  "percent": "{n}%",
+  "unit_second": "秒",
+  "loading": "読み込み中…",
+  "load_failed_title": "読み込めませんでした",
+  "load_failed_body": "サーバーへの接続を確認して、もう一度お試しください。",
+  "retry": "再試行",
+  "close": "閉じる",
+  "remove": "{name} を削除",
+  "state_off": "オフ"
+}

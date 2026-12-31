@@ -1,0 +1,21 @@
+{
+  "error_title": "कोई गड़बड़ी हुई",
+  "warning_title": "चेतावनी के साथ सेव हुआ",
+  "network_error": "सर्वर तक नहीं पहुँचा जा सका। देखें कि Sambly चल रहा है और फिर कोशिश करें।",
+  "state_running": "चालू",
+  "state_stopped": "रुका हुआ",
+  "state_error": "त्रुटि",
+  "state_not_installed": "इंस्टॉल नहीं है",
+  "unit_day": "दि",
+  "unit_hour": "घं",
+  "unit_minute": "मि",
+  "percent": "{n}%",
+  "unit_second": "से",
+  "loading": "लोड हो रहा है…",
+  "load_failed_title": "लोड नहीं हो सका",
+  "load_failed_body": "सर्वर से कनेक्शन जाँचें और फिर कोशिश करें।",
+  "retry": "फिर कोशिश करें",
+  "close": "बंद करें",
+  "remove": "{name} को हटाएँ",
+  "state_off": "बंद"
+}

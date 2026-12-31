@@ -1,0 +1,19 @@
+{
+  "group_overview": "Overzicht",
+  "group_files_samba": "Bestanden en Samba",
+  "group_configuration": "Configuratie",
+  "group_system": "Systeem",
+  "group_account": "Account",
+  "dashboard": "Dashboard",
+  "shares": "Shares",
+  "sessions": "Sessies",
+  "openfiles": "Geopende bestanden",
+  "users": "Gebruikers en groepen",
+  "files": "Bestandsbrowser",
+  "smbconf": "smb.conf",
+  "settings": "Instellingen",
+  "logs": "Logboeken",
+  "monitoring": "Monitoring",
+  "audit": "Auditlog",
+  "profile": "Profiel"
+}
