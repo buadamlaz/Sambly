@@ -77,5 +77,7 @@
   "conf_no_effect": "Kaydedilmedi: Samba bu değişikliği kullanmazdı, çünkü ayarları başka bir dosyadan ya da registry'den alıyor.",
   "smbd_by_hand": "smbd servis olarak değil, elle başlatılmış. Önce durdurun, sonra buradan başlatın.",
   "file_protected": "Sistem buna root için bile izin vermiyor. Dosya korumalı (chattr +i) ya da salt okunur bir diskte olabilir.",
-  "group_not_found": "Sunucuda bu adda bir grup yok."
+  "group_not_found": "Sunucuda bu adda bir grup yok.",
+  "own_config_invalid": "Ayar dosyasında hata var. Sambly bu dosyayla açılmaz.",
+  "restart_not_now": "Bir güncelleme sürüyor. Birkaç dakika sonra yeniden deneyin."
 }

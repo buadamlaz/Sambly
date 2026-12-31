@@ -23,7 +23,6 @@
   "uptime_label": "Время работы",
   "not_detected": "Не определено",
   "smbd_detail": "Файловый сервер SMB",
-  "nmbd_detail": "Служба имён NetBIOS",
   "disk_warn_title": "{share}: диск заполнен на {pct}%",
   "disk_warn_body": "В файловой системе, где находится {path}, заканчивается свободное место.",
   "disk_warn_review": "Проверить хранилище",
@@ -74,6 +73,5 @@
   "done_reload": "Конфигурация {service} перечитана",
   "done_restart": "Служба {service} перезапущена",
   "done_stop": "Служба {service} остановлена",
-  "done_start": "Служба {service} запущена",
-  "nmbd_off_detail": "NetBIOS выключен; служба не нужна"
+  "done_start": "Служба {service} запущена"
 }

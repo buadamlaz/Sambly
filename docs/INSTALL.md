@@ -24,7 +24,7 @@ it works on its own:
      `/mnt`, which is the whole Windows disk there;
    - *Custom*: folders separated by commas; `/srv/samba` is added;
    - *All*: `/`, full access to the whole system, after a warning and y/n;
-3. **the administrator's** name and password. Enter alone makes a random
+3. **the administrator's** username and password. Enter alone makes a random
    password of 10 characters, shown once.
 
 Sambly then runs as a service and answers on all networks. **Never open its
@@ -63,11 +63,17 @@ of them directly, fetch the file once (`curl -fsSLO https://github.com/buadamlaz
 | | |
 |---|---|
 | `sudo bash install.sh` | shows the installed and the newest version, and a menu with the following |
-| `sudo bash install.sh update` | newest release; also possible in Settings > General |
+| `sudo bash install.sh update` | newest release (also possible in Settings > General), then the newer Samba of your system, if there is one |
 | `sudo bash install.sh password` | new administrator password; ends all sessions and login locks |
 | `sudo bash install.sh uninstall` | removes Sambly, asks about its data and whether Samba goes too. With Samba, the shares and Samba users are deleted; the files in the folders and the Linux accounts stay, and a copy of `smb.conf` is kept in `/var/backups/sambly`. With `--yes` Samba stays |
 
 An installation that was cut off is simply started again.
+
+**Samba itself** comes from your system's packages, never from Sambly. If it is
+missing, the newest package is installed. If it is there and your system has a
+newer one, the script names both versions after installing or updating Sambly
+and asks: smbd restarts for it, which cuts off connected users for a moment.
+`smb.conf` stays as it is. With `--yes` it is only mentioned.
 
 `--yes` asks nothing: default answers and a random password; on an installed
 copy it updates if there is a newer version. `--file DIR`

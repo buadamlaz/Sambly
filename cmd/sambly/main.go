@@ -16,6 +16,7 @@ import (
 	"os/signal"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"syscall"
 	"time"
 
@@ -247,14 +248,36 @@ func run(program, configPath, webDir string, logger *slog.Logger) error {
 	srv.Version = version
 
 	restart := make(chan bool, 1) // true: put the old version back first
+	// A version still on trial counts its starts: no restart by hand then.
+	var settled atomic.Bool
+	settled.Store(trial == nil)
+	srv.ConfigPath = configPath
+	srv.Restart = func() bool {
+		if !settled.Load() {
+			return false
+		}
+		// After the answer to the request that asks for it.
+		time.AfterFunc(200*time.Millisecond, func() {
+			select {
+			case restart <- false:
+			default:
+			}
+		})
+		return true
+	}
 	if trial == nil {
 		update.Clean(program, cfg.Database.Path)
 	}
 	srv.Updates = update.New(update.Options{
 		Version: version, Source: cfg.Update.Source, Program: program, ConfigPath: configPath, Database: cfg.Database.Path,
 		CustomWeb: webDir != "", Logger: logger,
-		Backup:  func(ctx context.Context, to string) error { return db.Backup(ctx, sqlDB, to) },
-		Restart: func() { restart <- false },
+		Backup: func(ctx context.Context, to string) error { return db.Backup(ctx, sqlDB, to) },
+		Restart: func() {
+			select {
+			case restart <- false:
+			default:
+			}
+		},
 		Failed: func(v, actor, ip string, err error) {
 			auditLogger.Log(context.Background(), audit.Entry{Actor: actor, Action: "update.failed", Target: "v" + v,
 				Result: audit.ResultError, IP: ip, Detail: err.Error()})
@@ -313,13 +336,14 @@ func run(program, configPath, webDir string, logger *slog.Logger) error {
 			if err := trial.Confirm(); err != nil {
 				logger.Error("finishing the update", "error", err)
 			}
+			settled.Store(true)
 			logUpdate()
 		}()
 	}
 
 	select {
 	case back := <-restart:
-		logger.Info("restarting for an update", "going_back", back)
+		logger.Info("restarting", "going_back", back)
 		shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
 		if err := httpSrv.Shutdown(shutdownCtx); err != nil {

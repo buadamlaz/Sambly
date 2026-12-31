@@ -23,7 +23,6 @@
   "uptime_label": "Tempo di attività",
   "not_detected": "Non rilevato",
   "smbd_detail": "File server SMB",
-  "nmbd_detail": "Servizio nomi NetBIOS",
   "disk_warn_title": "{share}: disco pieno al {pct}%",
   "disk_warn_body": "Il file system che ospita {path} sta esaurendo lo spazio libero.",
   "disk_warn_review": "Controlla lo spazio",
@@ -79,6 +78,5 @@
   "stat_openfiles_sub_one": "1 blocco esclusivo attivo",
   "stat_users_sub_groups_one": "1 gruppo",
   "stat_storage_sub_one": "{used} di {total} su 1 volume",
-  "session_summary_one": "1 client · {handles} file aperti · la più vecchia: {oldest}",
-  "nmbd_off_detail": "NetBIOS è disattivato; non necessario"
+  "session_summary_one": "1 client · {handles} file aperti · la più vecchia: {oldest}"
 }

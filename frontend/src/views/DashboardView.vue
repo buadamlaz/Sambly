@@ -6,7 +6,9 @@ import { useI18n } from '../i18n'
 import { useToast } from '../toast'
 import { useConfirm } from '../confirm'
 import RestartNotice from '../components/RestartNotice.vue'
-import { sambaStatus, refreshSambaStatus, serviceStateLabel, nmbdOff } from '../samba'
+import SelfNotice from '../components/SelfNotice.vue'
+import { self, useSelfRestart } from '../self'
+import { sambaStatus, refreshSambaStatus, serviceStateLabel } from '../samba'
 import { useSettings } from '../settings'
 import { durationSince, formatDuration, formatPercent, formatRate, formatSize } from '../format'
 
@@ -19,8 +21,7 @@ const router = useRouter()
 
 const STATE_TEXT = { running: 'var(--ok-text)', error: 'var(--err-text)' }
 const STATE_COLOR = { running: 'var(--ok)', stopped: 'var(--text3)', error: 'var(--err)', not_installed: 'var(--text3)' }
-const isOff = (name) => name === 'nmbd' && nmbdOff()
-const SERVICE_DETAIL_KEY = { smbd: 'dashboard.smbd_detail', nmbd: 'dashboard.nmbd_detail' }
+const restartSelf = useSelfRestart()
 const ACTION_ICONS = {
   reload: { icon: 'rotate-cw', color: 'var(--text2)' },
   restart: { icon: 'power', color: 'var(--warn)' },
@@ -322,6 +323,7 @@ onUnmounted(() => {
 
 <template>
   <div style="display:flex;flex-direction:column;gap:14px">
+    <SelfNotice />
     <RestartNotice />
     <div v-if="warnDisk" class="dash-warn">
       <Icon name="triangle-alert" :size="18" stroke="var(--warn)" />
@@ -449,21 +451,32 @@ onUnmounted(() => {
             <div class="card-title">{{ t('dashboard.service_health') }}</div>
           </div>
           <div class="dash-svc-grid">
-            <div v-for="(state, name) in sambaStatus.services" :key="name" class="dash-svc-tile">
+            <div v-if="sambaStatus.services.smbd" class="dash-svc-tile">
               <div class="dash-svc-tile-head">
-                <div class="dash-svc-dot" :style="{ background: stateColor(isOff(name) ? 'off' : state) }"></div>
-                <div class="dash-svc-tile-name">{{ name }}</div>
+                <div class="dash-svc-dot" :style="{ background: stateColor(sambaStatus.services.smbd) }"></div>
+                <div class="dash-svc-tile-name">smbd</div>
               </div>
-              <div class="dash-svc-tile-state" :style="{ color: STATE_TEXT[isOff(name) ? 'off' : state] || 'var(--text3)' }">{{ serviceStateLabel(isOff(name) ? 'off' : state, t) }}</div>
-              <div class="dash-svc-tile-detail">{{ isOff(name) ? t('dashboard.nmbd_off_detail') : SERVICE_DETAIL_KEY[name] ? t(SERVICE_DETAIL_KEY[name]) : '' }}</div>
-              <div v-if="isOff(name)" class="dash-svc-tile-actions">
-                <RouterLink :to="{ name: 'settings', query: { tab: 'service' } }" class="dash-outline-btn">{{ t('nav.settings') }}</RouterLink>
-              </div>
-              <div v-else class="dash-svc-tile-actions">
-                <button v-for="a in actionsFor(state)" :key="a.label" type="button" :disabled="a.disabled" :title="a.label" :aria-label="name + ': ' + a.label"
+              <div class="dash-svc-tile-state" :style="{ color: STATE_TEXT[sambaStatus.services.smbd] || 'var(--text3)' }">{{ serviceStateLabel(sambaStatus.services.smbd, t) }}</div>
+              <div class="dash-svc-tile-detail">{{ t('dashboard.smbd_detail') }}</div>
+              <div class="dash-svc-tile-actions">
+                <button v-for="a in actionsFor(sambaStatus.services.smbd)" :key="a.label" type="button" :disabled="a.disabled" :title="a.label" :aria-label="'smbd: ' + a.label"
                         :style="{ color: actionMeta(a).color }"
-                        @click="!a.disabled && confirmServiceAction(name, a.action)">
+                        @click="!a.disabled && confirmServiceAction('smbd', a.action)">
                   <Icon :name="actionMeta(a).icon" :size="a.action === 'stop' ? 14 : 16" />
+                </button>
+              </div>
+            </div>
+            <!-- No stop button: this page would be gone, and with it the way to start it again. -->
+            <div class="dash-svc-tile">
+              <div class="dash-svc-tile-head">
+                <div class="dash-svc-dot" :style="{ background: STATE_COLOR.running }"></div>
+                <div class="dash-svc-tile-name">sambly</div>
+              </div>
+              <div class="dash-svc-tile-state" :style="{ color: STATE_TEXT.running }">{{ serviceStateLabel('running', t) }}</div>
+              <div class="dash-svc-tile-detail">{{ t('settings.self_panel') }}</div>
+              <div class="dash-svc-tile-actions">
+                <button type="button" class="dash-svc-restart" :disabled="self.restarting || !!self.config_error" @click="restartSelf">
+                  <Icon name="rotate-cw" :size="14" :class="{ spin: self.restarting }" />{{ t(self.restarting ? 'settings.self_restarting' : 'settings.svc_action_restart') }}
                 </button>
               </div>
             </div>

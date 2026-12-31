@@ -23,7 +23,6 @@
   "uptime_label": "가동 시간",
   "not_detected": "감지되지 않음",
   "smbd_detail": "SMB 파일 서버",
-  "nmbd_detail": "NetBIOS 이름 서비스",
   "disk_warn_title": "{share}의 디스크 사용률이 {pct}%입니다",
   "disk_warn_body": "{path}이(가) 있는 파일 시스템의 여유 공간이 부족합니다.",
   "disk_warn_review": "저장소 확인",
@@ -74,6 +73,5 @@
   "done_reload": "{service} 다시 로드됨",
   "done_restart": "{service} 다시 시작됨",
   "done_stop": "{service} 중지됨",
-  "done_start": "{service} 시작됨",
-  "nmbd_off_detail": "NetBIOS가 꺼져 있어 필요하지 않음"
+  "done_start": "{service} 시작됨"
 }

@@ -23,7 +23,6 @@
   "uptime_label": "Doba běhu",
   "not_detected": "Nezjištěno",
   "smbd_detail": "Souborový server SMB",
-  "nmbd_detail": "Služba názvů NetBIOS",
   "disk_warn_title": "{share}: disk je zaplněn na {pct} %",
   "disk_warn_body": "V systému souborů, na kterém leží {path}, dochází volné místo.",
   "disk_warn_review": "Zkontrolovat úložiště",
@@ -74,6 +73,5 @@
   "done_reload": "Služba {service} znovu načtena",
   "done_restart": "Služba {service} restartována",
   "done_stop": "Služba {service} zastavena",
-  "done_start": "Služba {service} spuštěna",
-  "nmbd_off_detail": "NetBIOS je vypnutý; není potřeba"
+  "done_start": "Služba {service} spuštěna"
 }

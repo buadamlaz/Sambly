@@ -23,7 +23,6 @@
   "uptime_label": "Час роботи",
   "not_detected": "Не виявлено",
   "smbd_detail": "Файловий сервер SMB",
-  "nmbd_detail": "Служба імен NetBIOS",
   "disk_warn_title": "{share}: диск заповнено на {pct}%",
   "disk_warn_body": "У файловій системі, де розташовано {path}, закінчується вільне місце.",
   "disk_warn_review": "Переглянути сховище",
@@ -74,6 +73,5 @@
   "done_reload": "{service}: конфігурацію перечитано",
   "done_restart": "{service}: перезапущено",
   "done_stop": "{service}: зупинено",
-  "done_start": "{service}: запущено",
-  "nmbd_off_detail": "NetBIOS вимкнено; не потрібно"
+  "done_start": "{service}: запущено"
 }

@@ -16,6 +16,8 @@ import AboutCard from '../components/AboutCard.vue'
 import LoadState from '../components/LoadState.vue'
 import NetworkAccess from '../components/NetworkAccess.vue'
 import RestartNotice from '../components/RestartNotice.vue'
+import SelfNotice from '../components/SelfNotice.vue'
+import { self, useSelfRestart } from '../self'
 import { sambaStatus, refreshSambaStatus, serviceStateLabel, nmbdOff } from '../samba'
 
 const { t, load: loadLocale, hasOwnLocale } = useI18n()
@@ -263,6 +265,7 @@ function toggleNetbios() {
 // both are actually enabled, so a genuinely mixed state (one enabled,
 // one not, set by hand outside Sambly) reads as "off" rather than
 // silently claiming a state that isn't fully true.
+const restartSelf = useSelfRestart()
 const autostartOn = computed(() => !!(sambaStatus.enabled && sambaStatus.enabled.smbd && sambaStatus.enabled.nmbd))
 const toggleAutostart = once(async () => {
   const action = autostartOn.value ? 'disable' : 'enable'
@@ -305,6 +308,7 @@ onMounted(() => {
       </div>
     </div>
 
+    <SelfNotice />
     <RestartNotice />
 
     <div v-if="globalState !== 'ready' && ['service', 'security', 'logging'].includes(activeTab)" class="card">
@@ -388,6 +392,13 @@ onMounted(() => {
                 <div class="settings-item-body">{{ t('settings.svc_nmbd_body', { state: serviceStateLabel(nmbdOff() ? 'off' : sambaStatus.services.nmbd, t) }) }}</div>
               </div>
               <button v-if="!nmbdOff()" type="button" class="settings-action-btn settings-action-btn-danger" @click="runServiceAction('nmbd', 'restart', 'settings.svc_action_restart')">{{ t('settings.svc_action_restart') }}</button>
+            </div>
+            <div class="settings-item-row">
+              <div style="flex:1;min-width:0">
+                <div class="settings-item-label">sambly</div>
+                <div class="settings-item-body">{{ t('settings.self_panel') }} · {{ t('settings.self_file') }} <span class="svc-path">{{ self.config_path }}</span></div>
+              </div>
+              <button type="button" class="settings-action-btn" :disabled="self.restarting || !!self.config_error" @click="restartSelf">{{ t(self.restarting ? 'settings.self_restarting' : 'settings.svc_action_restart') }}</button>
             </div>
             <div class="settings-item-row">
               <div style="flex:1;min-width:0">

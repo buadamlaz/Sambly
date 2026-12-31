@@ -77,5 +77,7 @@
   "conf_no_effect": "Nie zapisano: Samba nie użyłaby tej zmiany, bo jej ustawienia pochodzą z innego pliku lub z rejestru.",
   "smbd_by_hand": "smbd uruchomiono ręcznie, a nie jako usługę. Najpierw go zatrzymaj, potem uruchom tutaj.",
   "file_protected": "System odmawia tego nawet rootowi. Plik może być chroniony (chattr +i) lub znajdować się na dysku tylko do odczytu.",
-  "group_not_found": "Na serwerze nie ma grupy o tej nazwie."
+  "group_not_found": "Na serwerze nie ma grupy o tej nazwie.",
+  "own_config_invalid": "Plik ustawień zawiera błąd. Sambly by się z nim nie uruchomiło.",
+  "restart_not_now": "Trwa aktualizacja. Spróbuj ponownie za kilka minut."
 }

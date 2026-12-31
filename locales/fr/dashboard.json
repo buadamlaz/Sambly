@@ -23,7 +23,6 @@
   "uptime_label": "Actif depuis",
   "not_detected": "Non détecté",
   "smbd_detail": "Serveur de fichiers SMB",
-  "nmbd_detail": "Service de noms NetBIOS",
   "disk_warn_title": "{share} : disque plein à {pct} %",
   "disk_warn_body": "Le système de fichiers qui héberge {path} manque d'espace libre.",
   "disk_warn_review": "Voir le stockage",
@@ -79,6 +78,5 @@
   "stat_openfiles_sub_one": "{count} verrou exclusif",
   "stat_users_sub_groups_one": "{count} groupe",
   "stat_storage_sub_one": "{used} sur {total}, {count} volume",
-  "session_summary_one": "{count} client · fichiers ouverts : {handles} · la plus ancienne : {oldest}",
-  "nmbd_off_detail": "NetBIOS est désactivé ; inutile"
+  "session_summary_one": "{count} client · fichiers ouverts : {handles} · la plus ancienne : {oldest}"
 }

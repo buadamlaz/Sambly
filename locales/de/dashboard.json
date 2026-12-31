@@ -23,7 +23,6 @@
   "uptime_label": "Laufzeit",
   "not_detected": "Nicht erkannt",
   "smbd_detail": "SMB-Dateiserver",
-  "nmbd_detail": "NetBIOS-Namensdienst",
   "disk_warn_title": "{share}: Speicherplatz zu {pct} % belegt",
   "disk_warn_body": "Auf dem Dateisystem von {path} wird der freie Speicherplatz knapp.",
   "disk_warn_review": "Speicherplatz prüfen",
@@ -79,6 +78,5 @@
   "stat_openfiles_sub_one": "1 exklusive Sperre",
   "stat_users_sub_groups_one": "1 Gruppe",
   "stat_storage_sub_one": "{used} von {total} auf 1 Volume",
-  "session_summary_one": "1 Client · {handles} geöffnete Dateien · älteste {oldest}",
-  "nmbd_off_detail": "NetBIOS ist deaktiviert; nicht erforderlich"
+  "session_summary_one": "1 Client · {handles} geöffnete Dateien · älteste {oldest}"
 }

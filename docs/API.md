@@ -103,6 +103,24 @@ asks: that is what `POST /api/v1/auth/logout` is for.
 - **Audit:** `auth.session_closed`, target: the closed session's address, or
   `all others`.
 
+### `GET /api/v1/sambly`
+
+- **Auth:** required session.
+- **Response `200`:** `{"started_at", "config_path", "changed": ["filesystem.allowed_dirs", ...],
+  "config_error"}`: Sambly's settings file, which settings in it differ from
+  what Sambly started with, and why Sambly would not start with it as it is
+  now ("" = it would).
+
+### `POST /api/v1/sambly/restart`
+
+- **Auth:** required session + CSRF header.
+- Starts Sambly again, with the settings file as it is now. Samba goes on and
+  sessions stay signed in.
+- **Response `202`:** as above. Sambly is back when `started_at` has changed.
+- **Errors:** `own_config_invalid` (409, see `config_error`),
+  `restart_not_now` (409, an update is being installed or tried out).
+- **Audit:** `service.restarted`, target `sambly`.
+
 ### `GET /api/v1/update`
 
 - **Auth:** required session.

@@ -23,7 +23,6 @@
   "uptime_label": "Waktu aktif",
   "not_detected": "Tidak terdeteksi",
   "smbd_detail": "Server file SMB",
-  "nmbd_detail": "Layanan nama NetBIOS",
   "disk_warn_title": "Disk {share} sudah terisi {pct}%",
   "disk_warn_body": "Ruang kosong pada sistem file tempat {path} berada hampir habis.",
   "disk_warn_review": "Tinjau penyimpanan",
@@ -74,6 +73,5 @@
   "done_reload": "{service} dimuat ulang",
   "done_restart": "{service} dimulai ulang",
   "done_stop": "{service} dihentikan",
-  "done_start": "{service} dimulai",
-  "nmbd_off_detail": "NetBIOS nonaktif; tidak diperlukan"
+  "done_start": "{service} dimulai"
 }

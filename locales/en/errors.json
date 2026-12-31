@@ -77,5 +77,7 @@
   "conf_no_effect": "Not saved: Samba would not use this change, because its settings come from another file or from the registry.",
   "smbd_by_hand": "smbd was started by hand, not as a service. Stop it first, then start it here.",
   "file_protected": "The system refuses this, even to root. The file may be protected (chattr +i) or on a read-only disk.",
-  "group_not_found": "There is no group with this name on the server."
+  "group_not_found": "There is no group with this name on the server.",
+  "own_config_invalid": "The settings file has a mistake. Sambly wouldn't start with it.",
+  "restart_not_now": "An update is in progress. Try again in a few minutes."
 }

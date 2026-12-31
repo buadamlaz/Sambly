@@ -168,7 +168,7 @@ of them directly, fetch the file once (`curl -fsSLO https://github.com/buadamlaz
 | Command | |
 |---|---|
 | `sudo bash install.sh` | installed and newest version, and a menu |
-| `sudo bash install.sh update` | update; also under Settings > General |
+| `sudo bash install.sh update` | update Sambly, and Samba if you say yes; Sambly also under Settings > General |
 | `sudo bash install.sh password` | new administrator password |
 | `sudo bash install.sh uninstall` | remove Sambly; asks whether Samba goes too, your files always stay |
 

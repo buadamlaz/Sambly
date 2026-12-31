@@ -28,6 +28,12 @@ type Server struct {
 	Version string
 	// Updates may be nil (tests).
 	Updates *update.Updater
+	// ConfigPath is Sambly's own settings file.
+	ConfigPath string
+	// Restart starts Sambly again shortly after it returns true; false: not
+	// now, an update is being tried out. May be nil (tests).
+	Restart   func() bool
+	startedAt string
 
 	cfg          *config.Config
 	sessions     *auth.Manager
@@ -68,7 +74,7 @@ func New(cfg *config.Config, sessions *auth.Manager, users *store.UserRepo, mana
 	return &Server{
 		cfg: cfg, sessions: sessions, users: users, managedUsers: managedUsers, settings: settings, audit: auditLogger,
 		limiter: limiter, i18n: bundle, web: web, logger: logger, traffic: traffic, smart: smart, hostMetrics: hostMetrics,
-		lockoutLogged: map[string]time.Time{}, setupCode: newSetupCode(),
+		lockoutLogged: map[string]time.Time{}, setupCode: newSetupCode(), startedAt: time.Now().UTC().Format(time.RFC3339Nano),
 	}
 }
 
@@ -90,6 +96,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("DELETE /api/v1/account/sessions", s.requireSession(s.requireCSRF(s.handleCloseAccountSessions)))
 	mux.HandleFunc("DELETE /api/v1/account/sessions/{id}", s.requireSession(s.requireCSRF(s.handleCloseAccountSessions)))
 
+	mux.HandleFunc("GET /api/v1/sambly", s.requireSession(s.handleGetSelf))
+	mux.HandleFunc("POST /api/v1/sambly/restart", s.requireSession(s.requireCSRF(s.handleRestartSelf)))
 	mux.HandleFunc("GET /api/v1/update", s.requireSession(s.handleGetUpdate))
 	mux.HandleFunc("POST /api/v1/update/check", s.requireSession(s.requireCSRF(s.handleCheckUpdate)))
 	mux.HandleFunc("POST /api/v1/update/install", s.requireSession(s.requireCSRF(s.handleInstallUpdate)))

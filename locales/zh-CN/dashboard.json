@@ -23,7 +23,6 @@
   "uptime_label": "运行时间",
   "not_detected": "未检测到",
   "smbd_detail": "SMB 文件服务器",
-  "nmbd_detail": "NetBIOS 名称服务",
   "disk_warn_title": "“{share}”的磁盘已使用 {pct}%",
   "disk_warn_body": "{path} 所在的文件系统可用空间不足。",
   "disk_warn_review": "查看存储",
@@ -74,6 +73,5 @@
   "done_reload": "{service} 已重新加载",
   "done_restart": "{service} 已重启",
   "done_stop": "{service} 已停止",
-  "done_start": "{service} 已启动",
-  "nmbd_off_detail": "NetBIOS 已禁用；无需运行"
+  "done_start": "{service} 已启动"
 }

@@ -23,7 +23,6 @@
   "uptime_label": "稼働時間",
   "not_detected": "検出されませんでした",
   "smbd_detail": "SMB ファイルサーバー",
-  "nmbd_detail": "NetBIOS ネームサービス",
   "disk_warn_title": "{share} のディスク使用率が {pct}% です",
   "disk_warn_body": "{path} のファイルシステムの空き容量が少なくなっています。",
   "disk_warn_review": "ストレージを確認",
@@ -74,6 +73,5 @@
   "done_reload": "{service} を再読み込みしました",
   "done_restart": "{service} を再起動しました",
   "done_stop": "{service} を停止しました",
-  "done_start": "{service} を開始しました",
-  "nmbd_off_detail": "NetBIOS が無効なため不要です"
+  "done_start": "{service} を開始しました"
 }

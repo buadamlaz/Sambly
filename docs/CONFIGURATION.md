@@ -17,7 +17,8 @@ sudo systemctl restart sambly
 ```
 
 Sambly reads the file once, when it starts, so **every change needs that
-restart**. It takes a few seconds. Samba goes on, its clients stay connected
+restart**. The dashboard notices a changed file and offers it too; if there is
+a mistake in the file, it says which and doesn't. It takes a few seconds. Samba goes on, its clients stay connected
 and you stay signed in; only an upload or copy that is running in Sambly breaks
 off.
 

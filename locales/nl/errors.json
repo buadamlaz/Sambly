@@ -77,5 +77,7 @@
   "conf_no_effect": "Niet opgeslagen: Samba zou deze wijziging niet gebruiken, omdat de instellingen uit een ander bestand of het register komen.",
   "smbd_by_hand": "smbd is met de hand gestart, niet als service. Stop het eerst en start het dan hier.",
   "file_protected": "Het systeem weigert dit, zelfs voor root. Het bestand is mogelijk beveiligd (chattr +i) of staat op een alleen-lezen schijf.",
-  "group_not_found": "Er is op de server geen groep met deze naam."
+  "group_not_found": "Er is op de server geen groep met deze naam.",
+  "own_config_invalid": "Het instellingenbestand bevat een fout. Sambly zou er niet mee starten.",
+  "restart_not_now": "Er loopt een update. Probeer het over een paar minuten opnieuw."
 }

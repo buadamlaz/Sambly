@@ -77,5 +77,7 @@
   "conf_no_effect": "未保存：Samba 不会使用此更改，因为其设置来自其他文件或注册表。",
   "smbd_by_hand": "smbd 是手动启动的，而不是作为服务启动的。请先停止它，然后在此处启动。",
   "file_protected": "系统拒绝此操作，即使是 root 也不行。文件可能受保护（chattr +i）或位于只读磁盘上。",
-  "group_not_found": "服务器上没有此名称的组。"
+  "group_not_found": "服务器上没有此名称的组。",
+  "own_config_invalid": "设置文件有错误，Sambly 无法用它启动。",
+  "restart_not_now": "正在更新，请几分钟后重试。"
 }

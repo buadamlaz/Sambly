@@ -23,7 +23,6 @@
   "uptime_label": "Uptime",
   "not_detected": "Not detected",
   "smbd_detail": "SMB file server",
-  "nmbd_detail": "NetBIOS name service",
   "disk_warn_title": "{share}: disk is {pct}% full",
   "disk_warn_body": "The filesystem backing {path} is running low on free space.",
   "disk_warn_review": "Review storage",
@@ -79,6 +78,5 @@
   "stat_openfiles_sub_one": "1 exclusive lock held",
   "stat_users_sub_groups_one": "1 group",
   "stat_storage_sub_one": "{used} of {total} on 1 volume",
-  "session_summary_one": "1 client · {handles} open files · oldest {oldest}",
-  "nmbd_off_detail": "NetBIOS is disabled; not needed"
+  "session_summary_one": "1 client · {handles} open files · oldest {oldest}"
 }

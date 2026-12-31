@@ -77,5 +77,7 @@
   "conf_no_effect": "Neuloženo: Samba by tuto změnu nepoužila, protože její nastavení pochází z jiného souboru nebo z registru.",
   "smbd_by_hand": "smbd byl spuštěn ručně, ne jako služba. Nejdřív ho zastavte, pak ho spusťte zde.",
   "file_protected": "Systém to odmítá i uživateli root. Soubor může být chráněný (chattr +i) nebo na disku jen pro čtení.",
-  "group_not_found": "Na serveru není skupina s tímto názvem."
+  "group_not_found": "Na serveru není skupina s tímto názvem.",
+  "own_config_invalid": "V souboru s nastavením je chyba. Sambly by se s ním nespustilo.",
+  "restart_not_now": "Probíhá aktualizace. Zkuste to znovu za několik minut."
 }

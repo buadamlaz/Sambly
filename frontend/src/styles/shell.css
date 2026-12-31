@@ -119,6 +119,9 @@
 .dash-warn-body{flex:1;min-width:0}
 .dash-warn-title{font-size:12.5px;font-weight:800}
 .dash-warn-text{font-size:11.5px;font-weight:600;color:var(--text2);margin-top:2px;line-height:1.5}
+.dash-warn-code{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--text);margin-top:3px;line-height:1.5;overflow-wrap:anywhere}
+.dash-warn-err{background:var(--err-soft);border-color:var(--err)}
+.dash-warn-err :is(.dash-warn-title,.dash-warn-text){color:var(--err-text)}
 .dash-warn-btn{flex:none}
 .dash-warn-btn:hover{background:var(--warn-soft)}
 
@@ -173,6 +176,9 @@
 .dash-svc-tile-detail{font-size:10.5px;font-weight:600;color:var(--text3);margin-top:5px;line-height:1.45;flex:1;min-height:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
 .dash-svc-tile-actions{display:flex;gap:6px;margin-top:11px;flex:none;min-width:0}
 .dash-svc-tile-actions button{flex:1 1 0;min-width:0;height:34px;padding:0;border:1px solid var(--border2);border-radius:8px;background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dash-svc-tile-actions .dash-svc-restart{gap:6px;padding:0 6px;font-size:11px;font-weight:700;line-height:1.15;color:var(--text2)}
+.dash-svc-restart svg{flex:none}
+@media (max-width:480px){.dash-svc-restart svg:not(.spin){display:none}}
 .dash-svc-tile-actions a{flex:1;min-width:0;height:34px}
 .dash-svc-tile-actions button:hover{border-color:var(--brand)}
 .dash-svc-tile-actions button:disabled{cursor:default;opacity:.6}
@@ -260,6 +266,7 @@
 .settings-item-row:last-child{border-bottom:0}
 .about-notes{color:var(--brand-text)}
 .settings-item-body.about-failure{color:var(--err-text)}
+.svc-path{font-family:var(--mono);font-size:11px;overflow-wrap:anywhere}
 .about-link{font-size:12px;font-weight:700;color:var(--brand-text);text-align:right}
 .about-version{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
 .about-badge{display:inline-flex;align-items:center;gap:5px}

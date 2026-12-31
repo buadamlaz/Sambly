@@ -23,7 +23,6 @@
   "uptime_label": "Çalışma süresi",
   "not_detected": "Tespit edilemedi",
   "smbd_detail": "SMB dosya sunucusu",
-  "nmbd_detail": "NetBIOS ad servisi",
   "disk_warn_title": "{share}: disk %{pct} dolu",
   "disk_warn_body": "{path} yolunun bulunduğu disk bölümünde boş alan azalıyor.",
   "disk_warn_review": "Depolamayı incele",
@@ -79,6 +78,5 @@
   "stat_openfiles_sub_one": "1 özel (exclusive) kilit",
   "stat_users_sub_groups_one": "1 grup",
   "stat_storage_sub_one": "1 birimde {total} alanın {used} kadarı kullanılıyor",
-  "session_summary_one": "1 istemci · {handles} açık dosya · en eski {oldest}",
-  "nmbd_off_detail": "NetBIOS devre dışı, gerekli değil"
+  "session_summary_one": "1 istemci · {handles} açık dosya · en eski {oldest}"
 }

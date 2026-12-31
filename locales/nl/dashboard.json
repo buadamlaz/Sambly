@@ -23,7 +23,6 @@
   "uptime_label": "Uptime",
   "not_detected": "Niet gedetecteerd",
   "smbd_detail": "SMB-bestandsserver",
-  "nmbd_detail": "NetBIOS-naamservice",
   "disk_warn_title": "{share}: schijf is voor {pct}% vol",
   "disk_warn_body": "Het bestandssysteem achter {path} heeft weinig vrije ruimte.",
   "disk_warn_review": "Opslag bekijken",
@@ -79,6 +78,5 @@
   "stat_openfiles_sub_one": "1 exclusieve vergrendeling",
   "stat_users_sub_groups_one": "1 groep",
   "stat_storage_sub_one": "{used} van {total} op 1 volume",
-  "session_summary_one": "1 client · {handles} geopende bestanden · oudste {oldest}",
-  "nmbd_off_detail": "NetBIOS is uitgeschakeld; niet nodig"
+  "session_summary_one": "1 client · {handles} geopende bestanden · oudste {oldest}"
 }

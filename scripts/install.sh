@@ -604,6 +604,7 @@ do_install() {
   if command -v ufw >/dev/null && [[ "$(ufw status 2>/dev/null)" == *"Status: active"* ]]; then
     say firewall "ufw allow from 192.168.0.0/16 to any port $PORT proto tcp"
   fi
+  [ -z "$HAD_SAMBA" ] || update_samba
 }
 
 do_update() {
@@ -617,7 +618,8 @@ do_update() {
   port="$(conf_port)"
   # One that doesn't answer is put in place again.
   if [ "$old" = "$VERSION" ] && systemctl is-active --quiet sambly && answers "$port"; then
-    say same_version "$VERSION"
+    tick same_version "$VERSION"
+    update_samba
     return 0
   fi
   [ "$old" = "$VERSION" ] || newer "$old" "$VERSION" || die newer_here "$old" "$VERSION"
@@ -649,6 +651,7 @@ do_update() {
   STOPPED=''
   if answers "$port"; then
     tick running "$VERSION"
+    update_samba
     return 0
   fi
   show_log
@@ -664,6 +667,40 @@ do_update() {
   answers "$port" || die both_fail "$keep"
   die update_failed "$(label "$old")"
 }
+
+# Offers the newer Samba of this system's own packages, if there is one. It is
+# asked for because smbd restarts, and with --yes only mentioned.
+update_samba() {
+  local list old new ran=''
+  command -v apt-get >/dev/null || return 0
+  [ "$(dpkg-query -W -f '${db:Status-Status}' samba 2>/dev/null)" = installed ] || return 0
+  printf '\n'
+  busy samba_looking
+  export DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1
+  apt-get update -q >"$TMP/apt.log" 2>&1 </dev/null || { warn samba_not_looked; return 0; }
+  list="$(LC_ALL=C apt-get -s install --only-upgrade samba 2>/dev/null)" || list=''
+  old="$(dpkg-query -W -f '${Version}' samba)" old="${old#*:}"
+  new="$(sed -nE 's/^Inst samba \[[^]]*\] \(([^ ]+) .*/\1/p' <<<"$list" | head -1)" new="${new#*:}"
+  if [ -z "$new" ]; then tick samba_newest "$old"; return 0; fi
+  # Not if something else would have to go for it.
+  if grep -q '^Remv ' <<<"$list"; then warn samba_there "$old" "$new"; return 0; fi
+  warn samba_there "$old" "$new"
+  [ -z "$YES" ] || return 0
+  confirm samba_update_ask || return 0
+  ! systemctl is-active --quiet smbd || ran=1
+  busy samba_updating
+  # A changed smb.conf stays as it is.
+  if ! apt-get install --only-upgrade -y -q -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold samba >"$TMP/apt.log" 2>&1 </dev/null; then
+    calm
+    tail -15 "$TMP/apt.log" >&2
+    warn samba_not_updated
+  fi
+  if [ -n "$ran" ] && ! systemctl is-active --quiet smbd; then systemctl start smbd 2>/dev/null || warn smbd_off; fi
+  new="$(dpkg-query -W -f '${Version}' samba)" new="${new#*:}"
+  [ "$new" = "$old" ] || tick samba_updated "$new"
+}
+
+do_samba() { update_samba; }
 
 do_password() {
   installed || die not_installed
@@ -766,11 +803,13 @@ menu() {
     if newer "$old" "$new"; then state=newer; else state=current; fi
   fi
   calm
-  [ "$state" = current ] || actions=(update "${actions[@]}")
+  if [ "$state" != current ]; then actions=(update "${actions[@]}"); else actions=(samba "${actions[@]}"); fi
   def=${#actions[@]}
   printf '%s' "$(t installed "$B$(label "$old")$N")"
   case "$state" in
-    current) printf '  %s%s %s%s\n\n' "$G" "$OK" "$(t up_to_date)" "$N" ;;
+    current)
+      printf '  %s%s %s%s\n\n' "$G" "$OK" "$(t up_to_date)" "$N"
+      printf '  1) %s\n' "$(t m_samba)" ;;
     newer)
       printf '\n%s\n\n' "$(t new_there "$G${B}v$new$N")"
       printf '  1) %s  (%s → v%s)\n' "$(t m_update)" "$(label "$old")" "$new"
@@ -993,6 +1032,15 @@ samba_needed=Samba stays, because this needs it: %s
 samba_removing=Removing Samba
 samba_gone=Samba, the shares and the Samba users have been removed
 samba_failed=Samba could not be removed; it stays as it is.
+samba_looking=Looking for a newer Samba
+samba_not_looked=Could not look for a newer Samba; the package sources don't answer.
+samba_newest=Samba is up to date: %s
+samba_there=There is a newer Samba: %s → %s
+samba_update_ask=Install it now? smbd restarts, and connected users are cut off for a moment.
+samba_updating=Updating Samba
+samba_not_updated=Samba could not be updated.
+samba_updated=Samba updated: %s
+m_samba=Update Samba
 removed=Sambly has been removed.
 installed=Sambly is installed: %s
 checking=Checking for a new version
@@ -1111,6 +1159,15 @@ samba_needed=Samba kalıyor, çünkü buna gerekli: %s
 samba_removing=Samba kaldırılıyor
 samba_gone=Samba, paylaşımlar ve Samba kullanıcıları kaldırıldı
 samba_failed=Samba kaldırılamadı, olduğu gibi kalıyor.
+samba_looking=Samba güncellemesi aranıyor
+samba_not_looked=Samba güncellemesi aranamadı, paket kaynakları yanıt vermiyor.
+samba_newest=Samba güncel: %s
+samba_there=Samba için güncelleme var: %s → %s
+samba_update_ask=Şimdi kurulsun mu? smbd yeniden başlar, bağlı kullanıcıların bağlantısı kısa süre kopar.
+samba_updating=Samba güncelleniyor
+samba_not_updated=Samba güncellenemedi.
+samba_updated=Samba güncellendi: %s
+m_samba=Samba'yı güncelle
 removed=Sambly kaldırıldı.
 installed=Sambly kurulu: %s
 checking=Yeni sürüm denetleniyor
@@ -1229,6 +1286,15 @@ samba_needed=Samba bleibt, weil es hierfür gebraucht wird: %s
 samba_removing=Samba wird entfernt
 samba_gone=Samba, die Freigaben und die Samba-Benutzer wurden entfernt
 samba_failed=Samba konnte nicht entfernt werden und bleibt, wie es ist.
+samba_looking=Suche nach einem neueren Samba
+samba_not_looked=Nach einem neueren Samba konnte nicht gesucht werden; die Paketquellen antworten nicht.
+samba_newest=Samba ist aktuell: %s
+samba_there=Es gibt ein neueres Samba: %s → %s
+samba_update_ask=Jetzt installieren? smbd startet neu, verbundene Benutzer werden kurz getrennt.
+samba_updating=Samba wird aktualisiert
+samba_not_updated=Samba konnte nicht aktualisiert werden.
+samba_updated=Samba aktualisiert: %s
+m_samba=Samba aktualisieren
 removed=Sambly wurde entfernt.
 installed=Sambly ist installiert: %s
 checking=Suche nach einer neuen Version
@@ -1347,6 +1413,15 @@ samba_needed=Samba se queda, porque lo necesita: %s
 samba_removing=Eliminando Samba
 samba_gone=Se han eliminado Samba, los recursos compartidos y los usuarios de Samba
 samba_failed=No se pudo eliminar Samba; se queda como está.
+samba_looking=Buscando un Samba más reciente
+samba_not_looked=No se pudo buscar un Samba más reciente; los repositorios no responden.
+samba_newest=Samba está actualizado: %s
+samba_there=Hay un Samba más reciente: %s → %s
+samba_update_ask=¿Instalarlo ahora? smbd se reinicia y los usuarios conectados se desconectan un momento.
+samba_updating=Actualizando Samba
+samba_not_updated=No se pudo actualizar Samba.
+samba_updated=Samba actualizado: %s
+m_samba=Actualizar Samba
 removed=Sambly se ha eliminado.
 installed=Sambly está instalado: %s
 checking=Buscando una versión nueva
@@ -1465,6 +1540,15 @@ samba_needed=Samba reste en place, car ceci en a besoin : %s
 samba_removing=Suppression de Samba
 samba_gone=Samba, les partages et les utilisateurs Samba ont été supprimés
 samba_failed=Samba n'a pas pu être supprimé ; il reste tel quel.
+samba_looking=Recherche d'un Samba plus récent
+samba_not_looked=Impossible de chercher un Samba plus récent ; les dépôts ne répondent pas.
+samba_newest=Samba est à jour : %s
+samba_there=Un Samba plus récent existe : %s → %s
+samba_update_ask=L'installer maintenant ? smbd redémarre et les utilisateurs connectés sont coupés un instant.
+samba_updating=Mise à jour de Samba
+samba_not_updated=Samba n'a pas pu être mis à jour.
+samba_updated=Samba mis à jour : %s
+m_samba=Mettre à jour Samba
 removed=Sambly a été supprimé.
 installed=Sambly est installé : %s
 checking=Recherche d'une nouvelle version
@@ -1583,6 +1667,15 @@ samba_needed=Samba resta, perché serve a: %s
 samba_removing=Rimozione di Samba
 samba_gone=Samba, le condivisioni e gli utenti Samba sono stati rimossi
 samba_failed=Impossibile rimuovere Samba; resta com'è.
+samba_looking=Ricerca di un Samba più recente
+samba_not_looked=Impossibile cercare un Samba più recente; i repository non rispondono.
+samba_newest=Samba è aggiornato: %s
+samba_there=C'è un Samba più recente: %s → %s
+samba_update_ask=Installarlo ora? smbd si riavvia e gli utenti collegati vengono disconnessi per un momento.
+samba_updating=Aggiornamento di Samba
+samba_not_updated=Impossibile aggiornare Samba.
+samba_updated=Samba aggiornato: %s
+m_samba=Aggiorna Samba
 removed=Sambly è stato rimosso.
 installed=Sambly è installato: %s
 checking=Ricerca di una nuova versione
@@ -1701,6 +1794,15 @@ samba_needed=Samba blijft, want dit heeft het nodig: %s
 samba_removing=Samba wordt verwijderd
 samba_gone=Samba, de shares en de Samba-gebruikers zijn verwijderd
 samba_failed=Samba kon niet worden verwijderd en blijft zoals het is.
+samba_looking=Zoeken naar een nieuwere Samba
+samba_not_looked=Kon niet naar een nieuwere Samba zoeken; de pakketbronnen antwoorden niet.
+samba_newest=Samba is up-to-date: %s
+samba_there=Er is een nieuwere Samba: %s → %s
+samba_update_ask=Nu installeren? smbd start opnieuw en verbonden gebruikers worden even losgekoppeld.
+samba_updating=Samba wordt bijgewerkt
+samba_not_updated=Samba kon niet worden bijgewerkt.
+samba_updated=Samba bijgewerkt: %s
+m_samba=Samba bijwerken
 removed=Sambly is verwijderd.
 installed=Sambly is geïnstalleerd: %s
 checking=Zoeken naar een nieuwe versie
@@ -1819,6 +1921,15 @@ samba_needed=Samba zostaje, bo wymaga jej: %s
 samba_removing=Usuwanie Samby
 samba_gone=Usunięto Sambę, udziały i użytkowników Samby
 samba_failed=Nie udało się usunąć Samby; pozostaje bez zmian.
+samba_looking=Szukanie nowszej Samby
+samba_not_looked=Nie udało się sprawdzić, czy jest nowsza Samba; repozytoria nie odpowiadają.
+samba_newest=Samba jest aktualna: %s
+samba_there=Jest nowsza Samba: %s → %s
+samba_update_ask=Zainstalować teraz? smbd uruchomi się ponownie, a połączeni użytkownicy zostaną na chwilę rozłączeni.
+samba_updating=Aktualizowanie Samby
+samba_not_updated=Nie udało się zaktualizować Samby.
+samba_updated=Samba zaktualizowana: %s
+m_samba=Zaktualizuj Sambę
 removed=Sambly został usunięty.
 installed=Sambly jest zainstalowane: %s
 checking=Sprawdzanie nowej wersji
@@ -1937,6 +2048,15 @@ samba_needed=O Samba fica, porque isto precisa dele: %s
 samba_removing=Removendo o Samba
 samba_gone=O Samba, os compartilhamentos e os usuários do Samba foram removidos
 samba_failed=Não foi possível remover o Samba; ele fica como está.
+samba_looking=Procurando um Samba mais novo
+samba_not_looked=Não foi possível procurar um Samba mais novo; os repositórios não respondem.
+samba_newest=O Samba está atualizado: %s
+samba_there=Há um Samba mais novo: %s → %s
+samba_update_ask=Instalar agora? O smbd reinicia e os usuários conectados caem por um momento.
+samba_updating=Atualizando o Samba
+samba_not_updated=Não foi possível atualizar o Samba.
+samba_updated=Samba atualizado: %s
+m_samba=Atualizar o Samba
 removed=O Sambly foi removido.
 installed=O Sambly está instalado: %s
 checking=Procurando uma nova versão
@@ -2055,6 +2175,15 @@ samba_needed=Samba остаётся, она нужна для: %s
 samba_removing=Удаляется Samba
 samba_gone=Samba, настройки общего доступа и пользователи Samba удалены
 samba_failed=Не удалось удалить Samba; она остаётся без изменений.
+samba_looking=Поиск более новой Samba
+samba_not_looked=Не удалось проверить, есть ли более новая Samba: репозитории не отвечают.
+samba_newest=Samba актуальна: %s
+samba_there=Есть более новая Samba: %s → %s
+samba_update_ask=Установить сейчас? smbd перезапустится, подключённые пользователи ненадолго отключатся.
+samba_updating=Samba обновляется
+samba_not_updated=Не удалось обновить Samba.
+samba_updated=Samba обновлена: %s
+m_samba=Обновить Samba
 removed=Sambly удалён.
 installed=Sambly установлен: %s
 checking=Проверка новой версии
@@ -2173,6 +2302,15 @@ samba_needed=Samba 将保留,因为以下项目需要它:%s
 samba_removing=正在卸载 Samba
 samba_gone=Samba、共享和 Samba 用户已删除
 samba_failed=无法卸载 Samba,它将保持不变。
+samba_looking=正在查找更新的 Samba
+samba_not_looked=无法查找更新的 Samba,软件源没有响应。
+samba_newest=Samba 已是最新:%s
+samba_there=Samba 有新版本:%s → %s
+samba_update_ask=现在安装吗?smbd 会重启,已连接的用户会短暂断开。
+samba_updating=正在更新 Samba
+samba_not_updated=无法更新 Samba。
+samba_updated=Samba 已更新:%s
+m_samba=更新 Samba
 removed=Sambly 已卸载。
 installed=Sambly 已安装: %s
 checking=正在检查新版本
@@ -2291,6 +2429,15 @@ samba_needed=次のものが必要とするため、Samba は残ります: %s
 samba_removing=Samba を削除しています
 samba_gone=Samba、共有、Samba ユーザーを削除しました
 samba_failed=Samba を削除できませんでした。そのまま残ります。
+samba_looking=新しい Samba を確認しています
+samba_not_looked=新しい Samba を確認できませんでした。パッケージの配布元が応答しません。
+samba_newest=Samba は最新です: %s
+samba_there=新しい Samba があります: %s → %s
+samba_update_ask=今すぐインストールしますか? smbd が再起動し、接続中のユーザーは一時的に切断されます。
+samba_updating=Samba を更新しています
+samba_not_updated=Samba を更新できませんでした。
+samba_updated=Samba を更新しました: %s
+m_samba=Samba を更新
 removed=Sambly を削除しました。
 installed=Sambly はインストール済みです: %s
 checking=新しいバージョンを確認しています

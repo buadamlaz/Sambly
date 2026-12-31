@@ -23,7 +23,6 @@
   "uptime_label": "Czas działania",
   "not_detected": "Nie wykryto",
   "smbd_detail": "Serwer plików SMB",
-  "nmbd_detail": "Usługa nazw NetBIOS",
   "disk_warn_title": "{share}: dysk zapełniony w {pct}%",
   "disk_warn_body": "W systemie plików, na którym leży {path}, kończy się wolne miejsce.",
   "disk_warn_review": "Sprawdź pamięć masową",
@@ -74,6 +73,5 @@
   "done_reload": "{service}: przeładowano",
   "done_restart": "{service}: uruchomiono ponownie",
   "done_stop": "{service}: zatrzymano",
-  "done_start": "{service}: uruchomiono",
-  "nmbd_off_detail": "NetBIOS jest wyłączony; usługa niepotrzebna"
+  "done_start": "{service}: uruchomiono"
 }
